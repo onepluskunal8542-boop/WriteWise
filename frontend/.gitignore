@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# tsc -b must never emit these next to vite.config.ts (they would shadow it)
+vite.config.js
+vite.config.d.ts
+*.tsbuildinfo
+.env
+.env.local
+*.local
+.DS_Store

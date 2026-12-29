@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env / secrets (real env files are never committed; examples are templates)
+.env
+*.env
+.env.*
+!.env.example
+
+# Node / frontend build
+node_modules/
+dist/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local tooling caches & user uploads (not product source)
+.cache/
+.npm/
+uploads/
