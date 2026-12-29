@@ -1,0 +1,29 @@
+# WriteWise Premium Editorial Redesign — Progress
+
+Started: 2026-12-29 · Authorised for continuous execution Stages 3–8 on 2026-12-29.
+Baseline preserved: `d2de504` · Stage 1: `10adbcd` · Stage 2: `466ef28` · Nothing pushed/deployed.
+
+| Stage | Scope | Status | Gate evidence |
+|---|---|---|---|
+| 1 | Tokens, typography, shared components | ✅ Complete (`10adbcd`) | Build pass; user approved |
+| 2 | App shell, forest sidebar, real workspace, responsive nav | ✅ Complete (`466ef28`) | Build pass; browser E2E 44/44; user approved |
+| 3 | Public: Landing, Pricing, Login/Register/Forgot/Reset | ✅ Complete (this commit) | Build pass; browser 21/22 (1 expectation corrected: new registrants honestly show 'No workspace assigned' — verified live 404 state) |
+| 4 | Dashboard, My Documents, Document Editor | 🔄 In progress | — |
+| 5 | AI Writing Studio | ⏳ Pending | — |
+| 6 | Templates & Analytics | ⏳ Pending | — |
+| 7 | Admin_users & Settings | ⏳ Pending | — |
+| 8 | Final consistency, legacy-token removal, full QA | ⏳ Pending | — |
+
+## Stage notes
+
+### Stage 1 (2026-12-29)
+Editorial tokens (Paper/Ink/Forest/Dark Forest/Stone/Sage), Fraunces/Inter/Newsreader,
+restyled ui/* components with unchanged APIs. Legacy tokens retained temporarily.
+
+### Stage 2 (2026-12-29)
+Forest sidebar (full/rail/drawer), workspace name+plan from `GET /organization`,
+single in-page H1 per screen, grouped nav, correct active states. Backend untouched.
+Browser-verified desktop/tablet/mobile as Admin + Employee (44/44).
+
+### Stage 3 (2026-12-29)
+Landing rewritten editorial (Fraunces hero, labelled product-preview ToneDemo with corrected caption, proof-point strip replacing vanity stats, numbered feature rows, truthful two-role section, forest CTA banner/footer). Pricing: all 4 `/signup` CTAs fixed to `/register`, 'Most popular' claim and 'Multiple workspaces' removed, honest no-billing notice retained. AuthLayout: dark-forest panel, Paper canvas, mobile brand header. Auth pages migrated off legacy tokens. Verified in Chromium: tone tabs, pricing CTA -> /register, UI registration (new user honestly shows 'No workspace assigned'), wrong/correct password, forgot/reset states. Screenshots in stage3-shots/.

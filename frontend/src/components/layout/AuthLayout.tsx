@@ -19,42 +19,36 @@ const PANEL_POINTS = [
 ];
 
 /**
- * Split-screen shell for authentication pages: deep-navy brand panel on
- * desktop (stacks away on tablet/mobile), cream form area with a white card.
- * Built purely from the Phase 1 design system (Logo, Card, tokens, type).
+ * Split-screen shell for authentication pages: a quiet dark-forest brand
+ * panel on desktop (stacks to a compact brand header below lg), Paper form
+ * area with a white card. Form logic lives in the pages; this shell only
+ * carries brand, title and framing.
  */
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-cream lg:grid lg:grid-cols-2">
+    <div className="min-h-screen bg-paper lg:grid lg:grid-cols-2">
       {/* Brand panel (desktop) */}
-      <aside className="relative hidden overflow-hidden bg-navy-900 lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-navy-800/70"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 top-24 h-56 w-56 rounded-full border-[14px] border-navy-800/80"
-        />
-        <div className="relative">
+      <aside className="hidden bg-forest-700 lg:flex lg:flex-col lg:justify-between lg:p-12">
+        <div>
           <Link to="/" aria-label="WriteWise home">
             <Logo tone="light" />
           </Link>
         </div>
-        <div className="relative max-w-md">
-          <h2 className="font-display text-4xl font-bold leading-tight text-white xl:text-5xl">
-            Write Better.
+        <div className="max-w-md">
+          <h2 className="font-display text-4xl font-semibold leading-[1.08] text-white xl:text-5xl">
+            Write better.
             <br />
-            Communicate <span className="text-peach-400">Smarter.</span>
+            Communicate{" "}
+            <span className="italic text-sage">smarter.</span>
           </h2>
-          <p className="mt-5 leading-relaxed text-navy-200">
+          <p className="mt-5 leading-relaxed text-sage/90">
             The organisational writing platform with AI assistance, professional
             templates and analytics in secure, isolated workspaces.
           </p>
           <ul className="mt-8 space-y-3">
             {PANEL_POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-sm text-navy-100">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-peach-500/20 text-peach-300">
+              <li key={point} className="flex items-start gap-3 text-sm text-white/85">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-sage">
                   <Check size={14} />
                 </span>
                 {point}
@@ -62,7 +56,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-navy-300">
+        <p className="text-xs text-sage/70">
           WriteWise · Secure multi-tenant workspaces for organisations
         </p>
       </aside>
@@ -75,14 +69,14 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
               <Logo />
             </Link>
           </div>
-          <Card className="p-7 shadow-card-hover sm:p-9">
-            <h1 className="font-display text-2xl font-bold text-navy-950">{title}</h1>
+          <Card className="p-7 shadow-card sm:p-9">
+            <h1 className="font-display text-2xl font-semibold text-ink-900">{title}</h1>
             {subtitle && (
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">{subtitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-500">{subtitle}</p>
             )}
             <div className="mt-6">{children}</div>
             {footer && (
-              <div className="mt-7 border-t border-navy-100 pt-5 text-center text-sm text-gray-500">
+              <div className="mt-7 border-t border-stone-100 pt-5 text-center text-sm text-ink-500">
                 {footer}
               </div>
             )}

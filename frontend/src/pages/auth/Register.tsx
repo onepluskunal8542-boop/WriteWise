@@ -82,7 +82,7 @@ export default function Register() {
           Already have an account?{" "}
           <Link
             to={redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : "/login"}
-            className="font-semibold text-peach-600 hover:text-peach-700"
+            className="font-semibold text-forest-600 hover:text-forest-700"
           >
             Sign in
           </Link>
@@ -135,17 +135,17 @@ export default function Register() {
         />
 
         <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-navy-700">
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink-600">
             <input
               type="checkbox"
               checked={acceptTerms}
               onChange={(e) => setAcceptTerms(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-navy-300 accent-peach-500"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-stone-300 accent-forest-500"
             />
             <span>
               I agree to the{" "}
-              <span className="font-semibold text-navy-900">Terms and Conditions</span> and{" "}
-              <span className="font-semibold text-navy-900">Privacy Policy</span>.
+              <span className="font-semibold text-ink-900">Terms and Conditions</span> and{" "}
+              <span className="font-semibold text-ink-900">Privacy Policy</span>.
             </span>
           </label>
           {fieldErrors.accept_terms && (

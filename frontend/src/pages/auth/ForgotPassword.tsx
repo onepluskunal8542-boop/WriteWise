@@ -52,14 +52,14 @@ export default function ForgotPassword() {
         title="Check your email"
         subtitle="If an account exists for this email address, a password reset link has been sent."
         footer={
-          <Link to="/login" className="font-semibold text-peach-600 hover:text-peach-700">
+          <Link to="/login" className="font-semibold text-forest-600 hover:text-forest-700">
             Back to sign in
           </Link>
         }
       >
-        <div className="rounded-2xl bg-cream-100 p-5 text-center">
+        <div className="rounded-2xl bg-paper-100 p-5 text-center">
           <CheckCircle size={36} className="mx-auto text-green-600" />
-          <p className="mt-3 text-sm leading-relaxed text-navy-700">
+          <p className="mt-3 text-sm leading-relaxed text-ink-600">
             The link expires in 60 minutes and can be used once. If you don&apos;t
             see the email, check your spam folder.
           </p>
@@ -74,7 +74,7 @@ export default function ForgotPassword() {
             </p>
             <Link
               to={`/reset-password?token=${encodeURIComponent(devResetToken)}`}
-              className="mt-2 inline-block font-semibold text-peach-700 underline underline-offset-2 hover:text-peach-600"
+              className="mt-2 inline-block font-semibold text-forest-700 underline underline-offset-2 hover:text-forest-600"
             >
               Continue to reset password
             </Link>
@@ -97,7 +97,7 @@ export default function ForgotPassword() {
       footer={
         <>
           Remembered it?{" "}
-          <Link to="/login" className="font-semibold text-peach-600 hover:text-peach-700">
+          <Link to="/login" className="font-semibold text-forest-600 hover:text-forest-700">
             Sign in
           </Link>
         </>

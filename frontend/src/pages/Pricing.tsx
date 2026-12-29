@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
  *   processing**, no checkout, and no fake "subscribed" state anywhere.
  * - Paid tiers show **indicative planned pricing** with disabled
  *   "Coming soon" actions until billing actually launches.
+ * - Every call to action leads to a real route (`/register`, `/login`).
  */
 
 interface Tier {
@@ -23,7 +24,7 @@ interface Tier {
   price: string;
   period: string;
   features: string[];
-  cta: "signup" | "soon";
+  cta: "register" | "soon";
   highlighted?: boolean;
 }
 
@@ -34,12 +35,12 @@ const TIERS: Tier[] = [
     price: "₹0",
     period: "free, forever",
     features: [
-      "AI Writing Studio (8 operations)",
+      "AI Writing Studio with every writing operation",
       "Unlimited personal documents",
       "18 built-in templates + your own",
       "Organisation workspace & settings",
     ],
-    cta: "signup",
+    cta: "register",
   },
   {
     name: "Professional",
@@ -50,7 +51,7 @@ const TIERS: Tier[] = [
       "Everything in Starter",
       "Priority AI response queue",
       "Advanced document analytics",
-      "Multiple workspaces",
+      "Organisation-wide reporting",
     ],
     cta: "soon",
     highlighted: true,
@@ -87,23 +88,23 @@ const FAQS: { q: string; a: string }[] = [
 
 export default function Pricing() {
   return (
-    <div className="min-h-screen bg-cream font-body text-navy-900">
-      <header className="sticky top-0 z-40 border-b border-navy-100 bg-white/90 backdrop-blur">
+    <div className="min-h-screen bg-paper text-ink-900">
+      <header className="sticky top-0 z-40 border-b border-stone-100 bg-white">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link to="/" aria-label="WriteWise home">
             <Logo />
           </Link>
           <nav
-            className="hidden items-center gap-7 text-sm font-medium text-navy-700 md:flex"
+            className="hidden items-center gap-7 text-sm font-medium text-ink-600 md:flex"
             aria-label="Pricing"
           >
-            <a href="#plans" className="hover:text-navy-950">
+            <a href="#plans" className="hover:text-ink-900">
               Plans
             </a>
-            <a href="#faq" className="hover:text-navy-950">
+            <a href="#faq" className="hover:text-ink-900">
               FAQ
             </a>
-            <Link to="/" className="hover:text-navy-950">
+            <Link to="/" className="hover:text-ink-900">
               Home
             </Link>
           </nav>
@@ -113,7 +114,7 @@ export default function Pricing() {
                 Sign in
               </Button>
             </Link>
-            <Link to="/signup">
+            <Link to="/register">
               <Button size="sm" rightIcon={<ArrowRight size={16} />}>
                 Get started
               </Button>
@@ -124,19 +125,19 @@ export default function Pricing() {
 
       <main className="container-page">
         <section className="mx-auto max-w-3xl pb-10 pt-14 text-center sm:pt-20">
-          <Badge tone="peach">
+          <Badge tone="lavender">
             <Sparkles size={14} /> Free during preview
           </Badge>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-navy-950 sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-ink-900 sm:text-5xl">
             Simple pricing, honest about what&apos;s live
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-500 sm:text-lg">
             Everything you see in WriteWise today — AI Writing Studio, documents,
             templates, analytics and organisation settings — is available on the free
             plan while we finish the product.
           </p>
           <p
-            className="mx-auto mt-6 max-w-2xl rounded-2xl border border-peach-300 bg-peach-50 px-4 py-3 text-sm text-navy-800"
+            className="mx-auto mt-6 max-w-2xl rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-ink-800"
             role="note"
           >
             <strong className="font-semibold">No billing yet.</strong> Paid plans below
@@ -145,45 +146,44 @@ export default function Pricing() {
           </p>
         </section>
 
-        <section id="plans" aria-label="Plans" className="pb-16">
+        <section id="plans" aria-label="Plans" className="scroll-mt-24 pb-16">
           <div className="grid items-stretch gap-6 lg:grid-cols-3">
             {TIERS.map((tier) => (
               <Card
                 key={tier.name}
                 className={cn(
                   "flex flex-col p-7",
-                  tier.highlighted &&
-                    "border-2 border-peach-400 shadow-[0_18px_50px_-20px_rgba(23,36,59,0.35)]",
+                  tier.highlighted && "border-forest-500 shadow-lift",
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <h2 className="font-display text-xl font-semibold text-navy-950">
+                  <h2 className="font-display text-xl font-semibold text-ink-900">
                     {tier.name}
                   </h2>
                   {tier.highlighted && (
-                    <span className="rounded-full bg-peach-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-peach-700">
-                      Most popular · planned
+                    <span className="rounded-full bg-sage px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-forest-800">
+                      Planned
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-sm text-gray-500">{tier.tagline}</p>
+                <p className="mt-1 text-sm text-ink-400">{tier.tagline}</p>
                 <p className="mt-6">
-                  <span className="font-display text-4xl font-bold text-navy-950">
+                  <span className="font-display text-4xl font-semibold text-ink-900">
                     {tier.price}
                   </span>{" "}
-                  <span className="text-sm text-gray-500">{tier.period}</span>
+                  <span className="text-sm text-ink-400">{tier.period}</span>
                 </p>
-                <ul className="mt-6 flex-1 space-y-3 text-sm text-navy-800">
+                <ul className="mt-6 flex-1 space-y-3 text-sm text-ink-800">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <Check size={17} className="mt-0.5 shrink-0 text-peach-500" />
+                      <Check size={17} className="mt-0.5 shrink-0 text-forest-600" />
                       {feature}
                     </li>
                   ))}
                 </ul>
                 <div className="mt-8">
-                  {tier.cta === "signup" ? (
-                    <Link to="/signup" className="block">
+                  {tier.cta === "register" ? (
+                    <Link to="/register" className="block">
                       <Button className="w-full" rightIcon={<ArrowRight size={16} />}>
                         Create free account
                       </Button>
@@ -193,7 +193,7 @@ export default function Pricing() {
                       <Button className="w-full" disabled aria-disabled="true">
                         Coming soon
                       </Button>
-                      <p className="mt-2 text-center text-xs text-gray-400">
+                      <p className="mt-2 text-center text-xs text-ink-400">
                         Not purchasable yet — no payment is taken.
                       </p>
                     </>
@@ -202,29 +202,29 @@ export default function Pricing() {
               </Card>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-gray-400">
+          <p className="mt-6 text-center text-xs text-ink-400">
             Prices are indicative planning figures in INR and may change before any
             paid launch. The free preview experience is identical for every account
             today.
           </p>
         </section>
 
-        <section id="faq" aria-label="Frequently asked questions" className="mx-auto max-w-3xl pb-20">
-          <h2 className="text-center font-display text-3xl font-bold text-navy-950">
+        <section id="faq" aria-label="Frequently asked questions" className="mx-auto max-w-3xl scroll-mt-24 pb-20">
+          <h2 className="text-center font-display text-3xl font-semibold text-ink-900">
             Questions, answered plainly
           </h2>
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 divide-y divide-stone-100 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-card">
             {FAQS.map((faq) => (
-              <Card key={faq.q} className="p-6">
-                <h3 className="font-display text-base font-semibold text-navy-950">
+              <div key={faq.q} className="px-6 py-5">
+                <h3 className="font-display text-base font-semibold text-ink-900">
                   {faq.q}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{faq.a}</p>
-              </Card>
+                <p className="mt-2 text-sm leading-relaxed text-ink-500">{faq.a}</p>
+              </div>
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link to="/signup">
+            <Link to="/register">
               <Button size="lg" rightIcon={<ArrowRight size={18} />}>
                 Start writing free
               </Button>
@@ -233,17 +233,17 @@ export default function Pricing() {
         </section>
       </main>
 
-      <footer className="border-t border-navy-100 bg-white">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-sm text-gray-500 sm:flex-row">
+      <footer className="border-t border-stone-100 bg-white">
+        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-sm text-ink-500 sm:flex-row">
           <p>WriteWise — write better, together.</p>
           <p className="flex gap-5">
-            <Link to="/" className="hover:text-navy-900">
+            <Link to="/" className="hover:text-ink-900">
               Home
             </Link>
-            <Link to="/login" className="hover:text-navy-900">
+            <Link to="/login" className="hover:text-ink-900">
               Sign in
             </Link>
-            <Link to="/signup" className="hover:text-navy-900">
+            <Link to="/register" className="hover:text-ink-900">
               Create account
             </Link>
           </p>

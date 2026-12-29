@@ -5,26 +5,18 @@ import { Logo } from "@/components/ui/Logo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import {
-  Sparkles,
-  PenLine,
-  Layers,
-  BookOpen,
-  Users,
-  BarChart3,
-  CreditCard,
-  ShieldCheck,
   ArrowRight,
   Check,
-  Globe,
-  MessageSquare,
-  Target,
+  ShieldCheck,
+  Sparkles,
+  User,
 } from "@/components/ui/icons";
 import { useAuth } from "@/auth/AuthContext";
 
 /* ------------------------------------------------------------------ */
-/*  Illustrative tone-switcher demo (client-side only, labelled)       */
+/*  Illustrative tone-switcher preview (client-side only, labelled).   */
+/*  The real AI Writing Studio generates live results in-app.          */
 /* ------------------------------------------------------------------ */
 const TONE_SAMPLES: Record<string, { text: string; note: string }> = {
   Formal: {
@@ -37,24 +29,24 @@ const TONE_SAMPLES: Record<string, { text: string; note: string }> = {
   },
   Concise: {
     text: "Quarterly review moved to Thursday, 10:00 a.m. Please update your calendar.",
-    note: "Same information in 40% fewer words.",
+    note: "The same information, trimmed to the essentials.",
   },
 };
 
-function ToneDemo() {
+function ToneDemo({ signedIn }: { signedIn: boolean }) {
   const [tone, setTone] = useState<keyof typeof TONE_SAMPLES>("Formal");
   const sample = TONE_SAMPLES[tone];
   return (
-    <Card className="p-6 shadow-card-hover">
+    <Card className="p-6 shadow-lift sm:p-7">
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-2 font-display text-base font-semibold text-navy-900">
-          <Sparkles size={18} className="text-peach-500" />
-          Writing assistant
+        <p className="inline-flex items-center gap-2 font-display text-base font-semibold text-ink-900">
+          <Sparkles size={18} className="text-forest-500" />
+          AI Writing Studio
         </p>
-        <Badge tone="lavender">Illustrative preview</Badge>
+        <Badge tone="neutral">Illustrative preview</Badge>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Tone demo">
+      <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Tone demo">
         {Object.keys(TONE_SAMPLES).map((t) => (
           <button
             key={t}
@@ -64,8 +56,8 @@ function ToneDemo() {
             className={cn(
               "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
               tone === t
-                ? "bg-peach-500 text-white"
-                : "bg-navy-50 text-navy-700 hover:bg-navy-100",
+                ? "bg-forest-500 text-white"
+                : "bg-paper-100 text-ink-600 hover:bg-stone-100 hover:text-ink-900",
             )}
           >
             {t}
@@ -73,24 +65,30 @@ function ToneDemo() {
         ))}
       </div>
 
-      <p className="mt-4 min-h-[5.5rem] rounded-xl bg-cream-100 p-4 text-[15px] leading-relaxed text-navy-800">
+      <p className="mt-4 min-h-[6.5rem] rounded-lg border border-stone-100 bg-paper p-4 font-editor text-[17px] leading-relaxed text-ink-800">
         {sample.text}
       </p>
-      <p className="mt-3 text-sm text-gray-500">{sample.note}</p>
+      <p className="mt-3 text-sm text-ink-500">{sample.note}</p>
 
-      <div className="mt-5 space-y-4 border-t border-navy-100 pt-5">
-        <ProgressBar value={86} label="Clarity score" />
-        <ProgressBar value={72} label="Tone match — formal" />
-        <div className="flex flex-wrap gap-2">
-          <Badge tone="success" dot>
-            Grammar improved
-          </Badge>
-          <Badge tone="info" dot>
-            3 suggestions ready
-          </Badge>
-          <Badge tone="peach">Organisation style applied</Badge>
-        </div>
-      </div>
+      <ul className="mt-5 space-y-2 border-t border-stone-100 pt-5 text-sm text-ink-600">
+        {[
+          "Every result stays fully editable",
+          "Copy it, or replace your draft selection",
+          "An explanation accompanies each AI action",
+        ].map((point) => (
+          <li key={point} className="flex items-center gap-2">
+            <Check size={15} className="shrink-0 text-forest-500" /> {point}
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        to={signedIn ? "/app/write" : "/register"}
+        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-600 underline-offset-2 hover:text-forest-700 hover:underline"
+      >
+        {signedIn ? "Open the AI Writing Studio" : "Create a free account to try the Studio"}
+        <ArrowRight size={15} />
+      </Link>
     </Card>
   );
 }
@@ -98,42 +96,34 @@ function ToneDemo() {
 /* ------------------------------------------------------------------ */
 const FEATURES = [
   {
-    icon: <Sparkles size={22} />,
     title: "AI Writing Assistant",
-    text: "Draft, rewrite, summarise and expand with AI — using your organisation's default tone, language and document type.",
+    text: "Draft, rewrite, summarise and expand with live AI — starting from your organisation's default tone, language and document type.",
   },
   {
-    icon: <PenLine size={22} />,
     title: "Grammar, Tone & Clarity",
-    text: "Correction, tone conversion and writing analysis — with an explanation for every suggestion.",
+    text: "Correction, tone conversion and writing analysis — with an explanation for every suggestion, never a black box.",
   },
   {
-    icon: <Layers size={22} />,
     title: "Smart Templates",
-    text: "A library of professional templates for emails, announcements, reports and more — plus your own personal templates.",
+    text: "A library of professional templates for emails, reports, proposals and more — plus templates of your own.",
   },
   {
-    icon: <BookOpen size={22} />,
     title: "Documents & Editor",
-    text: "A rich-text editor with autosave, search, sorting and archiving — your drafts are always up to date.",
+    text: "A calm rich-text editor with autosave, search, sorting and archiving — your drafts are always up to date.",
   },
   {
-    icon: <Target size={22} />,
     title: "Organisation Settings",
     text: "Admins set the default tone, language and document type once — every member's workspace starts aligned.",
   },
   {
-    icon: <BarChart3 size={22} />,
     title: "Writing Analytics",
     text: "Genuine personal statistics for everyone, and organisation-wide document insights for admins — computed from real saved work.",
   },
   {
-    icon: <CreditCard size={22} />,
     title: "Simple, Honest Pricing",
     text: "Free during the preview. Paid plans are planned with indicative pricing on the pricing page — no payments are taken until billing launches.",
   },
   {
-    icon: <ShieldCheck size={22} />,
     title: "Secure Multi-Tenancy",
     text: "Every organisation's data is isolated, with server-side role permissions enforced on every request.",
   },
@@ -141,32 +131,34 @@ const FEATURES = [
 
 const ROLES = [
   {
-    name: "Super Admin",
-    scope: "Platform-wide",
-    points: ["User accounts", "Organisation-wide analytics", "Organisation settings", "Template library"],
-  },
-  {
     name: "Organisation Admin",
     scope: "Whole organisation",
-    points: ["Team members & roles", "Organisation-wide analytics", "Templates & documents", "Organisation settings"],
-  },
-  {
-    name: "Manager",
-    scope: "Assigned departments",
-    points: ["AI writing assistant", "Documents & drafts", "Templates & history", "Personal analytics"],
+    icon: <ShieldCheck size={18} />,
+    points: [
+      "Manage team members and their roles",
+      "Organisation-wide analytics",
+      "Organisation settings and writing defaults",
+      "Full template library",
+    ],
   },
   {
     name: "Employee",
     scope: "Personal workspace",
-    points: ["AI writing assistant", "Documents & drafts", "Personal templates", "Personal analytics"],
+    icon: <User size={18} />,
+    points: [
+      "AI Writing Studio in every tone",
+      "Documents and rich-text editor",
+      "Personal templates",
+      "Personal analytics",
+    ],
   },
 ];
 
 const WORKFLOW = [
   {
     step: "01",
-    title: "Onboard your organisation",
-    text: "Register a workspace, sign in your team and set organisation preferences — free during the preview.",
+    title: "Create your organisation workspace",
+    text: "Register, sign in your team and set organisation preferences — free during the preview, with no card details asked for.",
   },
   {
     step: "02",
@@ -180,35 +172,44 @@ const WORKFLOW = [
   },
 ];
 
+const PROOF_POINTS = [
+  "Private workspace per organisation",
+  "Roles enforced on the server",
+  "Autosave with version protection",
+  "Free during preview — no billing yet",
+];
+
 export default function Landing() {
   const { user } = useAuth();
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-paper">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-navy-100 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-stone-100 bg-white">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link to="/" aria-label="WriteWise home">
             <Logo />
           </Link>
-          <nav className="hidden items-center gap-7 text-sm font-medium text-navy-700 md:flex" aria-label="Landing">
-            <a href="#features" className="hover:text-navy-950">Features</a>
-            <a href="#roles" className="hover:text-navy-950">Roles</a>
-            <a href="#workflow" className="hover:text-navy-950">How it works</a>
-            <Link to="/pricing" className="hover:text-navy-950">Pricing</Link>
+          <nav className="hidden items-center gap-7 text-sm font-medium text-ink-600 md:flex" aria-label="Landing">
+            <a href="#features" className="hover:text-ink-900">Features</a>
+            <a href="#roles" className="hover:text-ink-900">Roles</a>
+            <a href="#workflow" className="hover:text-ink-900">How it works</a>
+            <Link to="/pricing" className="hover:text-ink-900">Pricing</Link>
           </nav>
           <div className="flex items-center gap-2">
             {user ? (
               <Link to="/app">
-                <Button variant="ghost" size="sm" className="hidden sm:inline-flex">My account</Button>
+                <Button size="sm" rightIcon={<ArrowRight size={16} />}>Open workspace</Button>
               </Link>
             ) : (
-              <Link to="/login">
-                <Button variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</Button>
-              </Link>
+              <>
+                <Link to="/login">
+                  <Button variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</Button>
+                </Link>
+                <Link to="/register">
+                  <Button size="sm" rightIcon={<ArrowRight size={16} />}>Get started</Button>
+                </Link>
+              </>
             )}
-            <a href="#features">
-              <Button size="sm" rightIcon={<ArrowRight size={16} />}>Explore platform</Button>
-            </a>
           </div>
         </div>
       </header>
@@ -216,165 +217,186 @@ export default function Landing() {
       {/* Hero */}
       <section className="container-page grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div className="animate-fade-in">
-          <Badge tone="peach" dot>AI-powered organisational writing</Badge>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-navy-950 sm:text-5xl">
-            Write Better.
+          <Badge tone="lavender" dot>AI-powered organisational writing</Badge>
+          <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.05] text-ink-900 sm:text-6xl">
+            Write better.
             <br />
-            Communicate <span className="text-peach-500">Smarter.</span>
+            Communicate{" "}
+            <span className="italic text-forest-600">smarter.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">
-            WriteWise is a multi-tenant SaaS platform that helps every organisation write
-            clearly and consistently — AI writing assistance, professional templates
-            and genuine analytics in secure, role-based workspaces.
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-500">
+            WriteWise is a multi-tenant SaaS platform that helps every organisation
+            write clearly and consistently — AI writing assistance, professional
+            templates and genuine analytics in secure, role-based workspaces.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#features">
-              <Button size="lg" rightIcon={<ArrowRight size={18} />}>See what it does</Button>
-            </a>
+            {user ? (
+              <Link to="/app">
+                <Button size="lg" rightIcon={<ArrowRight size={18} />}>Open your workspace</Button>
+              </Link>
+            ) : (
+              <Link to="/register">
+                <Button size="lg" rightIcon={<ArrowRight size={18} />}>Create a free account</Button>
+              </Link>
+            )}
             <Link to="/pricing">
               <Button size="lg" variant="secondary">See pricing</Button>
             </Link>
           </div>
-          <ul className="mt-8 space-y-2 text-sm text-navy-700">
-            {["Isolated workspaces for every organisation", "Role-based access — enforced on the server", "AI that respects your brand voice"].map((item) => (
+          <ul className="mt-8 space-y-2 text-sm text-ink-600">
+            {["Isolated workspaces for every organisation", "Role-based access — enforced on the server", "AI that respects your organisation's voice"].map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <Check size={16} className="text-green-600" /> {item}
+                <Check size={16} className="text-forest-600" /> {item}
               </li>
             ))}
           </ul>
         </div>
         <div className="animate-fade-in">
-          <ToneDemo />
-          <p className="mt-3 text-center text-xs text-gray-400">
-            Live tone demo — try the Formal, Friendly and Concise tabs. Full AI arrives in Phase 5.
-          </p>
+          <ToneDemo signedIn={Boolean(user)} />
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="border-y border-navy-100 bg-white">
-        <div className="container-page grid grid-cols-2 gap-6 py-10 text-center lg:grid-cols-4">
-          {[
-            ["28", "Product modules"],
-            ["4", "User roles"],
-            ["100%", "Data isolation per tenant"],
-            ["12", "Phased delivery plan"],
-          ].map(([value, label]) => (
-            <div key={label}>
-              <p className="font-display text-3xl font-bold text-navy-900">{value}</p>
-              <p className="mt-1 text-sm text-gray-500">{label}</p>
+      {/* Proof points (real product properties — no vanity metrics) */}
+      <section className="border-y border-stone-100 bg-white">
+        <div className="container-page grid grid-cols-1 gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF_POINTS.map((point) => (
+            <p key={point} className="flex items-center gap-2.5 text-sm font-medium text-ink-700">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-600">
+                <Check size={16} />
+              </span>
+              {point}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* Features — editorial numbered rows */}
+      <section id="features" className="container-page scroll-mt-24 py-20">
+        <div className="max-w-2xl">
+          <Badge tone="neutral">Platform features</Badge>
+          <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
+            One writing ecosystem, not a grammar checker
+          </h2>
+          <p className="mt-3 leading-relaxed text-ink-500">
+            Everything an organisation needs to communicate well — from drafting to
+            templates, organisation defaults and analytics — in a single secure workspace.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
+          {FEATURES.map((f, i) => (
+            <div key={f.title} className="flex gap-5 border-t border-stone-200 py-6">
+              <p className="w-10 shrink-0 font-display text-xl font-semibold text-forest-500">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-ink-900">{f.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{f.text}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="container-page scroll-mt-24 py-20">
-        <div className="max-w-2xl">
-          <Badge tone="lavender">Platform modules</Badge>
-          <h2 className="mt-4 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-            One writing ecosystem, not a grammar checker
-          </h2>
-          <p className="mt-3 text-gray-600">
-            Everything an organisation needs to communicate well — from drafting to
-            templates, organisation defaults and analytics — in a single secure workspace.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <Card key={f.title} className="p-6 transition-shadow hover:shadow-card-hover">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-peach-50 text-peach-600">
-                {f.icon}
-              </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-navy-900">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">{f.text}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Roles */}
-      <section id="roles" className="scroll-mt-24 bg-white py-20">
+      {/* Roles — the two practical tiers the product actually enforces */}
+      <section id="roles" className="scroll-mt-24 border-y border-stone-100 bg-white py-20">
         <div className="container-page">
           <div className="max-w-2xl">
-            <Badge tone="info">Role-based workspaces</Badge>
-            <h2 className="mt-4 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-              Four roles, four tailored experiences
+            <Badge tone="neutral">Role-based workspaces</Badge>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
+              Two roles, tailored to how you work
             </h2>
+            <p className="mt-3 leading-relaxed text-ink-500">
+              Permissions are enforced by the server on every request — what you see
+              is exactly what your role allows.
+            </p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {ROLES.map((role) => (
-              <Card key={role.name} className="p-6">
+              <Card key={role.name} className="p-7">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-white">
-                    <Users size={18} />
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-forest-700 text-white">
+                    {role.icon}
                   </span>
                   <div>
-                    <h3 className="font-display text-base font-semibold text-navy-900">{role.name}</h3>
-                    <p className="text-xs text-gray-500">{role.scope}</p>
+                    <h3 className="font-display text-lg font-semibold text-ink-900">{role.name}</h3>
+                    <p className="text-xs text-ink-400">{role.scope}</p>
                   </div>
                 </div>
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-5 space-y-2.5">
                   {role.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-sm text-navy-700">
-                      <Check size={15} className="mt-0.5 shrink-0 text-green-600" /> {p}
+                    <li key={p} className="flex items-start gap-2 text-sm text-ink-600">
+                      <Check size={15} className="mt-0.5 shrink-0 text-forest-600" /> {p}
                     </li>
                   ))}
                 </ul>
               </Card>
             ))}
           </div>
+          <p className="mt-5 text-xs leading-relaxed text-ink-400">
+            Under the hood, accounts carry stored roles (super admin, organisation admin,
+            employee). The interface simply presents the two practical tiers above.
+          </p>
         </div>
       </section>
 
       {/* How it works */}
       <section id="workflow" className="container-page scroll-mt-24 py-20">
-        <Badge tone="peach">How it works</Badge>
-        <h2 className="mt-4 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-          From signup to on-brand writing in three steps
+        <Badge tone="neutral">How it works</Badge>
+        <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
+          From registration to on-brand writing in three steps
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {WORKFLOW.map((s) => (
             <Card key={s.step} className="p-6">
-              <p className="font-display text-4xl font-bold text-peach-400">{s.step}</p>
-              <h3 className="mt-3 font-display text-lg font-semibold text-navy-900">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">{s.text}</p>
+              <p className="font-display text-4xl font-semibold text-forest-500">{s.step}</p>
+              <h3 className="mt-3 font-display text-lg font-semibold text-ink-900">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-500">{s.text}</p>
             </Card>
           ))}
         </div>
 
-        <div className="mt-14 overflow-hidden rounded-3xl bg-navy-900 px-8 py-12 text-center sm:px-12">
-          <MessageSquare className="mx-auto text-peach-400" size={28} />
-          <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-bold text-white">
+        <div className="mt-14 rounded-2xl bg-forest-700 px-8 py-12 text-center sm:px-12">
+          <h2 className="mx-auto mt-0 max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
             Ready to write better, together?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-navy-200">
+          <p className="mx-auto mt-3 max-w-xl leading-relaxed text-sage">
             Start writing with secure sign-in, AI assistance, professional templates
             and genuine analytics — free during the preview, with no payment taken
             until billing launches.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link to="/register">
-              <Button size="lg" rightIcon={<ArrowRight size={18} />}>Get started — it&apos;s free</Button>
-            </Link>
+            {user ? (
+              <Link to="/app">
+                <Button size="lg" className="bg-white text-forest-800 hover:bg-sage hover:text-forest-900" rightIcon={<ArrowRight size={18} />}>
+                  Open your workspace
+                </Button>
+              </Link>
+            ) : (
+              <Link to="/register">
+                <Button size="lg" className="bg-white text-forest-800 hover:bg-sage hover:text-forest-900" rightIcon={<ArrowRight size={18} />}>
+                  Get started — it&apos;s free
+                </Button>
+              </Link>
+            )}
             <Link to="/pricing">
-              <Button size="lg" variant="outline" className="border-navy-600 text-white hover:bg-navy-800">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+              >
                 View pricing
               </Button>
             </Link>
           </div>
-          <p className="mt-6 inline-flex items-center gap-2 text-xs text-navy-300">
-            <Globe size={14} /> WriteWise · Write Better. Communicate Smarter.
-          </p>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-navy-950 py-12 text-navy-200">
+      <footer className="bg-forest-900 py-12 text-sage">
         <div className="container-page grid gap-10 md:grid-cols-3">
           <div>
             <Logo tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-300">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-sage/80">
               The AI-powered writing ecosystem for organisations — secure, multi-tenant
               and built to scale.
             </p>
@@ -385,15 +407,15 @@ export default function Landing() {
             <a href="#roles" className="block hover:text-white">Roles</a>
             <a href="#workflow" className="block hover:text-white">How it works</a>
           </nav>
-          <nav className="space-y-2 text-sm">
+          <nav aria-label="Get started" className="space-y-2 text-sm">
             <p className="font-semibold text-white">Get started</p>
             <Link to="/pricing" className="block hover:text-white">Pricing</Link>
             <Link to="/register" className="block hover:text-white">Create account</Link>
             <Link to="/login" className="block hover:text-white">Sign in</Link>
           </nav>
         </div>
-        <div className="container-page mt-10 border-t border-navy-800 pt-6 text-xs text-navy-400">
-          © {new Date().getFullYear()} WriteWise. Write Better. Communicate Smarter.
+        <div className="container-page mt-10 border-t border-white/10 pt-6 text-xs text-sage/70">
+          © {new Date().getFullYear()} WriteWise. Write better. Communicate smarter.
         </div>
       </footer>
     </div>
