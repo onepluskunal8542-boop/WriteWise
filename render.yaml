@@ -5,6 +5,8 @@
 services:
   - type: web
     name: writewise-api
+    plan: free # $0 instance (512 MB); omitting plan defaults to paid 0.5c-512mb
+    region: singapore # same region as Neon (aws-ap-southeast-1)
     runtime: python
     rootDir: backend
     buildCommand: pip install -r requirements.txt
