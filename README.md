@@ -8,6 +8,46 @@ WriteWise lets multiple organisations share one central platform while keeping t
 data, employees, departments, writing standards, templates, subscriptions and
 configuration fully isolated.
 
+## Features
+
+- **AI Writing Studio** (`/app/write`) — grammar fix, improve, rewrite styles,
+  restructuring, 8 tones, shorten, expand, summarise and a scored writing
+  analysis; selection-aware, with editable results, explanation and
+  copy/replace/undo/regenerate.
+- **Documents** (`/app/documents`) — TipTap rich-text editor with debounced
+  autosave and version-conflict protection, search/filters/sorting,
+  grid/list views, archive/duplicate/rename/delete. "Improve with AI" hands a
+  document to the Studio and applies results only on explicit confirmation.
+- **Templates** (`/app/templates`) — 18 built-in system templates in 6
+  categories with read-only previews, plus personal templates
+  (create/edit/delete). *Use Template* always creates a new document.
+- **Analytics** (`/app/analytics`) — genuine persisted counts only: documents,
+  words written, average length, activity over the last 14 days, breakdown by
+  type; Admins additionally see organisation-wide totals and a per-member
+  table. AI generations are not stored, so they are never counted.
+- **Organisation settings** (`/settings`) — workspace profile plus default
+  tone, language and document type applied across the product; editable by
+  Admins, read-only for Employees. The stored plan is shown honestly as a
+  free preview — **billing is not enabled yet**.
+- **Admin user management** (`/admin/users`) — search, role/status changes
+  with self-protection and confirmation dialogs, enforced server-side.
+
+### Screenshots
+
+| Landing | Dashboard |
+|---|---|
+| ![Landing page](stage8-shots/landing-desktop.png) | ![Dashboard](stage8-shots/dashboard-desktop.png) |
+| **AI Writing Studio** | **Analytics** |
+| ![AI Writing Studio](stage8-shots/studio-desktop.png) | ![Analytics](stage8-shots/analytics-desktop.png) |
+
+More captures (Templates, Settings, Design System, tablet/mobile views) live
+in `stage2-shots/` … `stage8-shots/`.
+
+> The interface follows a Premium Editorial design system: Paper / Ink /
+> Forest / Stone / Sage palette, Fraunces headings, Inter UI text and
+> Newsreader document content. See the live showcase at `/design-system`
+> when running the app.
+
 ## Repository layout
 
 ```
@@ -27,7 +67,7 @@ writewise/
 │       ├── components/ui/   # design-system component library
 │       ├── components/layout/ # app shell (sidebar, topbar)
 │       ├── lib/             # utilities
-│       └── pages/           # landing + design-system showcase
+│       └── pages/           # route pages (public, auth, app, admin)
 └── docs/                    # architecture & implementation record
 ```
 
@@ -38,10 +78,8 @@ writewise/
 | Frontend   | React 18 + TypeScript + Vite + Tailwind CSS + Recharts |
 | Backend    | Python + FastAPI (async) |
 | Database   | PostgreSQL (async SQLAlchemy 2.0) |
-| AI         | OpenAI API via secure backend services (Phase 4) |
-| Grammar    | LanguageTool (Phase 4) |
-| Payments   | Razorpay (modular) — Phase 9 (demo plans) |
-| Export     | PDF + DOCX (Phase 11) |
+| AI         | Groq (`openai/gpt-oss-120b`) via an OpenAI-compatible backend service — server-side key only, see `backend/.env.example` |
+| Payments   | Not enabled — `/pricing` is presentation-only, with an honest "no billing yet" notice |
 
 ## Development
 
@@ -79,13 +117,17 @@ settings at `/settings`. Two practical MVP roles map onto the stored enum —
 **Admin** (`SUPER_ADMIN`/`ORG_ADMIN`) and **Employee** (`MANAGER`/`EMPLOYEE`) —
 enforced on the backend: Admins get a user-management page at `/admin/users`
 (real DB list, search, role/status changes with self/last-admin/Super-Admin
-guards). Dashboard document metrics are clearly labelled demo data until the
-documents/AI phases. Seed demo logins (local only):
+guards). Dashboard metrics are computed live from the database (see Analytics
+below). Seed demo logins (local only):
 
 - `admin@writewise.example` / `DemoPass1` — Admin
 - `employee@writewise.example` / `DemoPass1` — Employee
 
 (run `python -m app.seed` in `backend/` against a development database).
+
+> ⚠️ **Production warning:** the seeded demo accounts above are for local
+> development only. Change their passwords (and preferably remove the seed
+> users) before any production deployment — see `DEPLOYMENT.md`.
 
 ## Analytics & Pricing (integration pass)
 
@@ -162,7 +204,40 @@ provider configured server-side (`AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL`, see
 `openai/gpt-oss-120b`); with no key configured the server serves a clearly
 labelled development mock outside production (never in production).
 
+## Environment variables
+
+Backend — annotated template in `backend/.env.example` (**never commit a
+filled `.env`**):
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string (`postgresql+asyncpg://…`) |
+| `SECRET_KEY` | Long random secret signing auth tokens (≥ 32 chars) |
+| `ENVIRONMENT` / `DEBUG` | `production` / `false` outside local development |
+| `BACKEND_CORS_ORIGINS` | Allowed browser origins (JSON list) |
+| `COOKIE_SECURE` / `COOKIE_SAMESITE` | `true` / `lax` in production (HTTPS) |
+| `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` | OpenAI-compatible AI provider (Groq in the reference setup) |
+| `EMAIL_BACKEND`, `SMTP_*` | `console` (development) or real SMTP for reset emails |
+
+Frontend: `VITE_API_BASE_URL` — leave as `/api/v1` in development (Vite
+proxies to the backend); set to the deployed API origin for production
+builds (see `frontend/.env.example`).
+
+## Testing
+
+```bash
+# Backend test suite (117 tests; needs a reachable PostgreSQL — see backend/README.md)
+cd backend && .venv/bin/python -m pytest -q
+
+# Frontend production build
+cd frontend && npm run build
+```
+
 ## Deployment
+
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for production deployment — frontend
+on Vercel, backend on Render, managed PostgreSQL — including environment
+variables, CORS, database migrations and health checks.
 
 Prerequisites: Python 3.11+ (developed on 3.13), Node 18+, PostgreSQL 14+.
 

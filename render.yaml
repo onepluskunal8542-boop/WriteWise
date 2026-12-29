@@ -1,0 +1,35 @@
+# Render Blueprint for the WriteWise backend (FastAPI).
+# Create the service from this file in the Render dashboard
+# (New -> Blueprint) and fill in the `sync: false` secrets there.
+# Frontend deployment (Vercel) and database provisioning: see DEPLOYMENT.md.
+services:
+  - type: web
+    name: writewise-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # managed PostgreSQL connection string (asyncpg)
+      - key: BACKEND_CORS_ORIGINS
+        sync: false # e.g. ["https://your-frontend-domain"]
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: "none" # cross-site Vercel <-> Render; use "lax" for same-site
+      - key: AI_API_KEY
+        sync: false # Groq (or other OpenAI-compatible) key, server-side only
+      - key: AI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: AI_MODEL
+        value: openai/gpt-oss-120b
+      - key: EMAIL_BACKEND
+        value: console # set to "smtp" + SMTP_* for real reset emails

@@ -24,6 +24,7 @@ dist/
 .DS_Store
 
 # Local tooling caches & user uploads (not product source)
+.local/
 .cache/
 .npm/
 uploads/
