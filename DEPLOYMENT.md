@@ -25,7 +25,7 @@ WriteWise is three deployable pieces:
    postgresql+asyncpg://<user>:<password>@<host>:5432/<db>
    ```
 
-3. Apply migrations **before** (or as part of) the first backend deploy:
+3. Apply migrations. On Render they run **automatically at service start** (the Blueprint's `startCommand` in `render.yaml` runs `alembic upgrade head` first). Manually — e.g. from your machine before the first deploy, or on any other host — that is:
 
    ```bash
    cd backend
