@@ -235,9 +235,14 @@ cd frontend && npm run build
 
 ## Deployment
 
+**Live since 2026-12-29:** frontend https://writewise-rho-lovat.vercel.app ·
+API https://writewise-api.onrender.com · Neon PostgreSQL.
+
 See **[DEPLOYMENT.md](DEPLOYMENT.md)** for production deployment — frontend
 on Vercel, backend on Render, managed PostgreSQL — including environment
-variables, CORS, database migrations and health checks.
+variables, CORS, database migrations and health checks, and
+[DEPLOYMENT_PROGRESS.md](DEPLOYMENT_PROGRESS.md) for what was provisioned
+and verified.
 
 Prerequisites: Python 3.11+ (developed on 3.13), Node 18+, PostgreSQL 14+.
 

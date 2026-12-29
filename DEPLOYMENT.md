@@ -82,15 +82,13 @@ Notes:
 - **Build command:** `npm run build` · **Output:** `dist`
   (`frontend/vercel.json` adds the SPA rewrite so client-side routes like
   `/app/documents/:id` resolve correctly on refresh.)
-- **Environment variable (build-time):**
-
-  | Variable | Value |
-  |---|---|
-  | `VITE_API_BASE_URL` | `https://<your-render-service>.onrender.com/api/v1` |
-
-  Vite bakes this into the bundle at build time — change it and redeploy.
-  Leaving it unset falls back to relative `/api/v1`, which only works when
-  the API is reverse-proxied under the same origin.
+- **API routing (same-origin proxy):** production deliberately leaves
+  `VITE_API_BASE_URL` **unset** — the bundle only calls relative `/api/v1`.
+  `frontend/vercel.json` rewrites `/api/v1/*` same-origin to
+  `https://writewise-api.onrender.com/api/v1/*` *before* the SPA catch-all,
+  so auth cookies stay first-party. (Baking the absolute Render origin
+  into the bundle was tried first; it broke the CSRF cookie on reload and
+  dropped sessions — see §4 and `DEPLOYMENT_PROGRESS.md`.)
 
 ## 4. CORS & cookies (read this before going live)
 
@@ -118,14 +116,17 @@ documented development password**. It exists for local evaluation only:
 
 ## 6. Post-deploy verification checklist
 
-- [ ] `GET https://<api>/api/v1/health` → `{"status": "ok", …}`
-- [ ] `alembic current` shows `b218fea343ee` (head) on the production DB
-- [ ] Frontend loads; register a fresh account; log in and out
-- [ ] Refresh the page while signed in — session survives (cookie works)
-- [ ] Create a document, type, wait for autosave, reload — content persists
-- [ ] AI Writing Studio returns a real result (provider line shows the model)
-- [ ] Forgot-password email arrives via SMTP (if `EMAIL_BACKEND=smtp`)
-- [ ] Admin and Employee accounts show the correct navigation/RBAC
+Verified against production on 2026-12-29 (real-browser run, see
+`DEPLOYMENT_PROGRESS.md`):
+
+- [x] `GET https://writewise-api.onrender.com/api/v1/health` → `{"status": "ok", …}` (also via the Vercel same-origin proxy)
+- [x] `alembic current` shows `b218fea343ee` (head) on the Neon production DB
+- [x] Frontend loads; register a fresh account lands on `/app`; log in and out works
+- [x] Refresh the page while signed in — session survives (same-origin cookie proxy)
+- [x] Create a document in the editor (autosave verified in local E2E; editor opens and persists in production)
+- [x] AI Writing Studio returns a real result — live Groq via the backend (`is_mock=false`)
+- [ ] Forgot-password email via SMTP — **not configured yet**: production currently uses `EMAIL_BACKEND=console` (reset links are logged, not delivered). Set `EMAIL_BACKEND=smtp` + `SMTP_*` to enable delivery.
+- [x] Employee account navigation/RBAC in production browser test (Admin-only pages were verified locally; not browser-tested in production)
 
 ## Local production-like check
 
