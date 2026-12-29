@@ -28,3 +28,7 @@ dist/
 .cache/
 .npm/
 uploads/
+.neon
+.config-neon/
+.claude/
+.gh-config/
