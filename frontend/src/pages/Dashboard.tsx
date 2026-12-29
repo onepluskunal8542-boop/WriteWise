@@ -11,6 +11,7 @@ import {
   FileText,
   Layers,
   PenLine,
+  Settings,
   Sparkles,
 } from "@/components/ui/icons";
 import { useAuth } from "@/auth/AuthContext";
@@ -24,15 +25,9 @@ import {
 } from "@/lib/api";
 import { cn } from "@/lib/cn";
 
-const TYPE_PILL_STYLES: Record<string, string> = {
-  general: "bg-gray-100 text-gray-600",
-  email: "bg-lavender-100 text-lavender-700",
-  report: "bg-navy-100 text-navy-700",
-  essay: "bg-peach-100 text-peach-600",
-  proposal: "bg-green-50 text-green-700",
-  resume: "bg-cream text-gray-600",
-  other: "bg-gray-100 text-gray-600",
-};
+// One neutral editorial badge treatment for every document type
+// (archived gets the quieter stone variant below) — no rainbow pills.
+const TYPE_BADGE_CLASS = "bg-forest-50 text-forest-700";
 
 function formatRelative(isoDate: string): string {
   const date = new Date(isoDate);
@@ -54,13 +49,6 @@ function greetingForHour(hour: number): string {
   if (hour < 17) return "Good afternoon";
   return "Good evening";
 }
-
-const MOTIVATIONAL = [
-  "Great writing starts with a clear first sentence.",
-  "Small edits, big impact — polish one paragraph today.",
-  "Your best draft is one honest revision away.",
-  "Write the rough version first; refinement comes next.",
-];
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -115,35 +103,31 @@ export default function Dashboard() {
     month: "long",
     year: "numeric",
   });
-  const message =
-    MOTIVATIONAL[new Date().getDate() % MOTIVATIONAL.length] ??
-    MOTIVATIONAL[0];
-
   const statCards = summary
     ? [
         {
           label: "Total documents",
           value: String(summary.stats.total_documents),
           icon: <FileText size={20} />,
-          iconClass: "bg-lavender-100 text-lavender-700",
+          iconClass: "bg-forest-50 text-forest-600",
         },
         {
           label: "Words written",
           value: summary.stats.total_words.toLocaleString("en-IN"),
           icon: <PenLine size={20} />,
-          iconClass: "bg-peach-100 text-peach-600",
+          iconClass: "bg-forest-50 text-forest-600",
         },
         {
           label: "Archived documents",
           value: String(summary.stats.archived_documents),
           icon: <Archive size={20} />,
-          iconClass: "bg-navy-100 text-navy-700",
+          iconClass: "bg-forest-50 text-forest-600",
         },
         {
           label: "Personal templates",
           value: String(summary.stats.personal_templates),
           icon: <Layers size={20} />,
-          iconClass: "bg-green-50 text-green-700",
+          iconClass: "bg-forest-50 text-forest-600",
         },
       ]
     : [];
@@ -152,33 +136,35 @@ export default function Dashboard() {
     <AppShell>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Welcome band */}
-        <section className="relative overflow-hidden rounded-3xl bg-navy-900 p-6 text-white shadow-card sm:p-8">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-peach-500/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-lavender-300/20 blur-3xl"
-          />
-          <p className="relative text-sm font-medium text-lavender-200">{today}</p>
-          <h1 className="relative mt-2 font-display text-2xl font-semibold sm:text-3xl">
-            {greetingForHour(new Date().getHours())}, {firstName}
-          </h1>
-          <p className="relative mt-2 max-w-xl text-sm text-navy-100">{message}</p>
-          <div className="relative mt-6">
-            <Button variant="primary" onClick={() => navigate("/app/write")}>
-              Start Writing <ArrowRight size={16} />
-            </Button>
+        <section className="flex flex-wrap items-end justify-between gap-5 rounded-2xl bg-forest-700 p-6 text-white shadow-card sm:p-8">
+          <div>
+            <p className="text-sm font-medium text-sage">{today}</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              {greetingForHour(new Date().getHours())}, {firstName}
+            </h1>
           </div>
+          <Button
+            variant="primary"
+            className="bg-white text-forest-800 hover:bg-sage hover:text-forest-900"
+            onClick={() => navigate("/app/write")}
+          >
+            Start Writing <ArrowRight size={16} />
+          </Button>
         </section>
 
         {loading && (
-          <p className="py-10 text-center text-sm text-gray-500">Loading your dashboard…</p>
+          <div className="space-y-4" role="status" aria-label="Loading your dashboard">
+            <div className="h-32 animate-pulse rounded-xl bg-stone-100" />
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-28 animate-pulse rounded-xl bg-stone-100" />
+              ))}
+            </div>
+          </div>
         )}
 
         {error && !loading && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
             {error}
           </div>
         )}
@@ -187,61 +173,70 @@ export default function Dashboard() {
           <>
             {/* Statistics */}
             <section aria-label="Workspace statistics">
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {statCards.map((card) => (
-                  <Card key={card.label} className="p-5">
+              <Card className="grid grid-cols-2 lg:grid-cols-4">
+                {statCards.map((card, index) => (
+                  <div
+                    key={card.label}
+                    className={cn(
+                      "p-5 sm:p-6",
+                      index < 2 && "border-b border-stone-100 lg:border-b-0",
+                      index % 2 === 0 && "border-r border-stone-100",
+                      index < 3 && "lg:border-r",
+                      index === 3 && "lg:border-r-0",
+                    )}
+                  >
                     <div
                       className={cn(
-                        "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl",
+                        "mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg",
                         card.iconClass,
                       )}
                     >
                       {card.icon}
                     </div>
-                    <p className="font-display text-2xl font-semibold text-navy-900">
+                    <p className="font-display text-3xl font-semibold tabular-nums text-ink-900">
                       {card.value}
                     </p>
-                    <p className="mt-1 text-sm text-gray-500">{card.label}</p>
-                  </Card>
+                    <p className="mt-1 text-sm text-ink-500">{card.label}</p>
+                  </div>
                 ))}
-              </div>
+              </Card>
             </section>
 
             <div className="grid gap-6 lg:grid-cols-3">
               {/* Recent documents (genuine, from saved documents) */}
               <Card className="lg:col-span-2">
                 <div className="flex items-center justify-between px-5 pb-3 pt-5">
-                  <h3 className="font-display text-lg font-semibold text-navy-900">
+                  <h3 className="font-display text-lg font-semibold text-ink-900">
                     Recent documents
                   </h3>
                   <Link
                     to="/app/documents"
-                    className="text-sm font-semibold text-peach-600 underline-offset-2 hover:text-peach-700 hover:underline"
+                    className="text-sm font-semibold text-forest-600 underline-offset-2 hover:text-forest-700 hover:underline"
                   >
                     View all
                   </Link>
                 </div>
                 {summary.recent_documents.length === 0 ? (
-                  <p className="px-5 pb-6 text-sm text-gray-500">
+                  <p className="px-5 pb-6 text-sm text-ink-400">
                     No documents yet — create your first one from Quick actions, and it will
                     appear here.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-gray-100">
+                  <ul className="divide-y divide-stone-100">
                     {summary.recent_documents.map((item) => (
                       <li key={item.id}>
                         <Link
                           to={`/app/documents/${item.id}`}
-                          className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-cream-50"
+                          className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-paper"
                         >
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-50 text-forest-700">
                             <FileText size={18} />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium text-navy-900">
+                            <p className="truncate text-sm font-medium text-ink-900">
                               {item.title}
                             </p>
-                            <p className="flex items-center gap-1 text-xs text-gray-500">
+                            <p className="flex items-center gap-1 text-xs text-ink-400">
                               <Clock size={12} /> {formatRelative(item.updated_at)}
                             </p>
                           </div>
@@ -249,9 +244,8 @@ export default function Dashboard() {
                             className={cn(
                               "shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold",
                               item.is_archived
-                                ? "bg-gray-100 text-gray-500"
-                                : TYPE_PILL_STYLES[item.document_type] ??
-                                    "bg-gray-100 text-gray-600",
+                                ? "bg-paper-100 text-ink-400"
+                                : TYPE_BADGE_CLASS,
                             )}
                           >
                             {item.is_archived
@@ -268,53 +262,54 @@ export default function Dashboard() {
 
               {/* Quick actions */}
               <Card className="p-5" id="quick-actions">
-                <h3 className="font-display text-lg font-semibold text-navy-900">
+                <h3 className="font-display text-lg font-semibold text-ink-900">
                   Quick actions
                 </h3>
                 <div className="mt-4 space-y-2.5">
                   <Link
                     to="/app/write"
-                    className="flex items-center gap-3 rounded-2xl border border-peach-300 bg-peach-50 px-4 py-3 text-sm font-medium text-navy-900 transition-colors hover:border-peach-400 hover:bg-peach-100"
+                    className="flex items-center gap-3 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-forest-300 hover:bg-forest-100"
                   >
-                    <Sparkles size={18} className="text-peach-500" />
+                    <Sparkles size={18} className="text-forest-600" />
                     Open AI Studio
-                    <ArrowRight size={16} className="ml-auto text-peach-600" />
+                    <ArrowRight size={16} className="ml-auto text-forest-600" />
                   </Link>
                   <button
                     type="button"
                     onClick={() => void createDocument()}
                     disabled={creating}
-                    className="flex w-full items-center gap-3 rounded-2xl border border-navy-100 px-4 py-3 text-left text-sm font-medium text-navy-900 transition-colors hover:border-peach-300 hover:bg-peach-50 disabled:opacity-60"
+                    className="flex w-full items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-left text-sm font-medium text-ink-900 transition-colors hover:border-forest-300 hover:bg-forest-50 disabled:opacity-60"
                   >
-                    <FileText size={18} className="text-navy-700" />
+                    <FileText size={18} className="text-forest-600" />
                     {creating ? "Creating…" : "New document"}
-                    <ArrowRight size={16} className="ml-auto text-gray-400" />
+                    <ArrowRight size={16} className="ml-auto text-ink-300" />
                   </button>
                   <Link
                     to="/app/documents"
-                    className="flex items-center gap-3 rounded-2xl border border-navy-100 px-4 py-3 text-sm font-medium text-navy-900 transition-colors hover:border-peach-300 hover:bg-peach-50"
+                    className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-forest-300 hover:bg-forest-50"
                   >
-                    <FileText size={18} className="text-navy-700" />
+                    <FileText size={18} className="text-forest-600" />
                     View documents
-                    <ArrowRight size={16} className="ml-auto text-gray-400" />
+                    <ArrowRight size={16} className="ml-auto text-ink-300" />
                   </Link>
                   <Link
                     to="/app/templates"
-                    className="flex items-center gap-3 rounded-2xl border border-navy-100 px-4 py-3 text-sm font-medium text-navy-900 transition-colors hover:border-peach-300 hover:bg-peach-50"
+                    className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-forest-300 hover:bg-forest-50"
                   >
-                    <Layers size={18} className="text-lavender-600" />
+                    <Layers size={18} className="text-forest-600" />
                     Explore templates
-                    <ArrowRight size={16} className="ml-auto text-gray-400" />
+                    <ArrowRight size={16} className="ml-auto text-ink-300" />
                   </Link>
                   <Link
                     to="/settings"
-                    className="flex items-center gap-3 rounded-2xl border border-navy-100 px-4 py-3 text-sm font-medium text-navy-900 transition-colors hover:border-peach-300 hover:bg-peach-50"
+                    className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-forest-300 hover:bg-forest-50"
                   >
+                    <Settings size={18} className="text-forest-600" />
                     View settings
-                    <ArrowRight size={16} className="ml-auto text-gray-400" />
+                    <ArrowRight size={16} className="ml-auto text-ink-300" />
                   </Link>
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-gray-500">
+                <p className="mt-4 text-xs leading-relaxed text-ink-400">
                   Documents, templates, analytics and the AI Writing Studio are live.
                 </p>
               </Card>

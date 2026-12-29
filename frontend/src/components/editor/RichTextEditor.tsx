@@ -57,8 +57,8 @@ function ToolButton({
       className={cn(
         "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition-colors",
         active
-          ? "bg-navy-900 text-white"
-          : "text-navy-800 hover:bg-navy-50",
+          ? "bg-forest-600 text-white"
+          : "text-ink-700 hover:bg-paper-100",
         disabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
       )}
     >
@@ -132,7 +132,7 @@ export default function RichTextEditor({
   }, [editor, editable]);
 
   if (!editor) {
-    return <div className={cn("px-5 py-4 text-sm text-gray-400", minHeightClass)}>Loading editor…</div>;
+    return <div className={cn("px-5 py-4 font-editor text-[17px] text-ink-400", minHeightClass)}>Loading editor…</div>;
   }
 
   const applyLink = () => {
@@ -149,7 +149,7 @@ export default function RichTextEditor({
   return (
     <div className="flex h-full flex-col">
       {showToolbar && (
-        <div className="relative flex flex-wrap items-center gap-1 border-b border-gray-100 px-3 py-2">
+        <div className="relative flex flex-wrap items-center gap-1 border-b border-stone-100 px-3 py-2">
           <ToolButton title="Bold" active={editor.isActive("bold")} disabled={!editable}
             onMouseDown={() => editor.chain().focus().toggleBold().run()}>
             <Bold size={16} />
@@ -162,7 +162,7 @@ export default function RichTextEditor({
             onMouseDown={() => editor.chain().focus().toggleUnderline().run()}>
             <UnderlineIcon size={16} />
           </ToolButton>
-          <span className="mx-1 h-6 w-px bg-navy-100" aria-hidden="true" />
+          <span className="mx-1 h-6 w-px bg-stone-200" aria-hidden="true" />
           <ToolButton title="Normal text" active={editor.isActive("paragraph")} disabled={!editable}
             onMouseDown={() => editor.chain().focus().setParagraph().run()}>
             ¶ Text
@@ -179,7 +179,7 @@ export default function RichTextEditor({
             onMouseDown={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
             H3
           </ToolButton>
-          <span className="mx-1 h-6 w-px bg-navy-100" aria-hidden="true" />
+          <span className="mx-1 h-6 w-px bg-stone-200" aria-hidden="true" />
           <ToolButton title="Bullet list" active={editor.isActive("bulletList")} disabled={!editable}
             onMouseDown={() => editor.chain().focus().toggleBulletList().run()}>
             <List size={16} />
@@ -195,7 +195,7 @@ export default function RichTextEditor({
             }}>
             <Link2 size={16} />
           </ToolButton>
-          <span className="mx-1 h-6 w-px bg-navy-100" aria-hidden="true" />
+          <span className="mx-1 h-6 w-px bg-stone-200" aria-hidden="true" />
           <ToolButton title="Undo" disabled={!editor.can().undo() || !editable}
             onMouseDown={() => editor.chain().focus().undo().run()}>
             <Undo2 size={16} />
@@ -206,7 +206,7 @@ export default function RichTextEditor({
           </ToolButton>
 
           {linkOpen && (
-            <div className="absolute left-3 top-full z-20 mt-1 flex w-80 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-2xl border border-navy-100 bg-white p-2 shadow-card-hover">
+            <div className="absolute left-3 top-full z-20 mt-1 flex w-80 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lift">
               <input
                 autoFocus
                 value={linkUrl}
@@ -217,7 +217,7 @@ export default function RichTextEditor({
                 }}
                 placeholder="https://example.com"
                 aria-label="Link URL"
-                className="min-w-0 flex-1 rounded-lg border border-navy-100 px-3 py-2 text-sm text-navy-900 focus:border-peach-400 focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-stone-200 px-3 py-2 text-sm text-ink-900 focus:border-forest-400 focus:outline-none"
               />
               <Button size="sm" onClick={applyLink}>Apply</Button>
               <Button
@@ -237,17 +237,17 @@ export default function RichTextEditor({
 
       <div className="relative flex-1">
         {isEmpty && editable && (
-          <p className="pointer-events-none absolute left-5 top-4 text-[15px] text-gray-400">{placeholder}</p>
+          <p className="pointer-events-none absolute left-5 top-4 font-editor text-[17px] text-ink-300 sm:left-8 sm:top-6">{placeholder}</p>
         )}
         <EditorContent
           editor={editor}
           className={cn(
-            "h-full [&_.ProseMirror]:px-5 [&_.ProseMirror]:py-4 [&_.ProseMirror]:text-[15px] [&_.ProseMirror]:leading-relaxed [&_.ProseMirror]:text-navy-900 [&_.ProseMirror]:outline-none",
+            "h-full [&_.ProseMirror]:px-5 [&_.ProseMirror]:py-4 [&_.ProseMirror]:font-editor [&_.ProseMirror]:text-[17px] [&_.ProseMirror]:leading-[1.65] [&_.ProseMirror]:text-ink-900 [&_.ProseMirror]:outline-none sm:[&_.ProseMirror]:px-8 sm:[&_.ProseMirror]:py-6",
             "[&_.ProseMirror_p]:my-2 [&_.ProseMirror_h1]:mb-3 [&_.ProseMirror_h1]:mt-5 [&_.ProseMirror_h1]:font-display [&_.ProseMirror_h1]:text-[26px] [&_.ProseMirror_h1]:font-semibold [&_.ProseMirror_h1]:leading-snug",
             "[&_.ProseMirror_h2]:mb-2 [&_.ProseMirror_h2]:mt-4 [&_.ProseMirror_h2]:font-display [&_.ProseMirror_h2]:text-[21px] [&_.ProseMirror_h2]:font-semibold [&_.ProseMirror_h2]:leading-snug",
             "[&_.ProseMirror_h3]:mb-2 [&_.ProseMirror_h3]:mt-3 [&_.ProseMirror_h3]:font-display [&_.ProseMirror_h3]:text-[17px] [&_.ProseMirror_h3]:font-semibold",
             "[&_.ProseMirror_ul]:my-2 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_ol]:my-2 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-6 [&_.ProseMirror_li]:my-1",
-            "[&_.ProseMirror_a]:text-peach-600 [&_.ProseMirror_a]:underline [&_.ProseMirror_blockquote]:border-l-4 [&_.ProseMirror_blockquote]:border-lavender-300 [&_.ProseMirror_blockquote]:pl-4 [&_.ProseMirror_blockquote]:text-gray-600",
+            "[&_.ProseMirror_a]:text-forest-600 [&_.ProseMirror_a]:underline [&_.ProseMirror_blockquote]:border-l-4 [&_.ProseMirror_blockquote]:border-forest-300 [&_.ProseMirror_blockquote]:pl-4 [&_.ProseMirror_blockquote]:text-ink-500",
             minHeightClass,
           )}
         />

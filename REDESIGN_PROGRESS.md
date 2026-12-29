@@ -8,8 +8,8 @@ Baseline preserved: `d2de504` · Stage 1: `10adbcd` · Stage 2: `466ef28` · Not
 | 1 | Tokens, typography, shared components | ✅ Complete (`10adbcd`) | Build pass; user approved |
 | 2 | App shell, forest sidebar, real workspace, responsive nav | ✅ Complete (`466ef28`) | Build pass; browser E2E 44/44; user approved |
 | 3 | Public: Landing, Pricing, Login/Register/Forgot/Reset | ✅ Complete (this commit) | Build pass; browser 21/22 (1 expectation corrected: new registrants honestly show 'No workspace assigned' — verified live 404 state) |
-| 4 | Dashboard, My Documents, Document Editor | 🔄 In progress | — |
-| 5 | AI Writing Studio | ⏳ Pending | — |
+| 4 | Dashboard, My Documents, Document Editor | ✅ Complete (this commit) | Build pass; browser 21/23 + focused overwrite retest PASS (2 initial FAILs were test-string issues: pill shows 'Saved', persistence + server version/content proved saves) |
+| 5 | AI Writing Studio | 🔄 In progress | — |
 | 6 | Templates & Analytics | ⏳ Pending | — |
 | 7 | Admin_users & Settings | ⏳ Pending | — |
 | 8 | Final consistency, legacy-token removal, full QA | ⏳ Pending | — |
@@ -27,3 +27,6 @@ Browser-verified desktop/tablet/mobile as Admin + Employee (44/44).
 
 ### Stage 3 (2026-12-29)
 Landing rewritten editorial (Fraunces hero, labelled product-preview ToneDemo with corrected caption, proof-point strip replacing vanity stats, numbered feature rows, truthful two-role section, forest CTA banner/footer). Pricing: all 4 `/signup` CTAs fixed to `/register`, 'Most popular' claim and 'Multiple workspaces' removed, honest no-billing notice retained. AuthLayout: dark-forest panel, Paper canvas, mobile brand header. Auth pages migrated off legacy tokens. Verified in Chromium: tone tabs, pricing CTA -> /register, UI registration (new user honestly shows 'No workspace assigned'), wrong/correct password, forgot/reset states. Screenshots in stage3-shots/.
+
+### Stage 4 (2026-12-29)
+Dashboard: dark-forest greeting band (glow blobs + motivational filler removed), one hairline-divided stat row with real backend numbers, neutral type badges, quiet quick actions. Documents: editorial toolbar (search/selects/segmented/view toggle in forest+stone), unified neutral TypeBadge, forest kebab menus, skeleton/empty states restyled, rename+delete migrated to shared Modal. Editor: Newsreader 17px/1.65 writing surface (RichTextEditor restyled), slim toolbar with forest status pills + word/char counters, delete + leave-without-saving migrated to shared Modal (window.confirm eliminated). Autosave/version logic untouched. Browser-verified: search/filter/sort/pagination, grid/list, rename/duplicate/archive/restore, autosave persistence across reload, 409 conflict banner -> custom leave modal -> overwrite saves (server version/content confirmed), editor delete modal. Probe docs cleaned up. Screenshots in stage4-shots/.

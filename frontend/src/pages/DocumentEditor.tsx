@@ -6,6 +6,7 @@ import RichTextEditor from "@/components/editor/RichTextEditor";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Modal } from "@/components/ui/Modal";
 import {
   Archive,
   ArrowLeft,
@@ -57,6 +58,7 @@ export default function DocumentEditor() {
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const [busyAction, setBusyAction] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -182,10 +184,9 @@ export default function DocumentEditor() {
 
   const handleBack = async () => {
     if (saveState === "failed" || saveState === "conflict") {
-      const leave = window.confirm(
-        "This document has changes that couldn't be saved. Leave without saving them?",
-      );
-      if (!leave) return;
+      // Custom modal (not window.confirm) so the choice reads clearly.
+      setConfirmLeave(true);
+      return;
     } else if (saveState === "dirty") {
       window.clearTimeout(saveTimer.current);
       await saveNow();
@@ -282,19 +283,19 @@ export default function DocumentEditor() {
     switch (saveState) {
       case "saving":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-peach-600">
-            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-peach-200 border-t-peach-500" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-forest-600">
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-forest-200 border-t-forest-500" />
             Saving…
           </span>
         );
       case "saved":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-600">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-forest-600">
             <Check size={14} /> Saved
           </span>
         );
       case "dirty":
-        return <span className="text-xs font-medium text-gray-500">Unsaved changes</span>;
+        return <span className="text-xs font-medium text-ink-500">Unsaved changes</span>;
       case "failed":
         return (
           <span className="inline-flex items-center gap-2 text-xs font-medium text-red-600">
@@ -307,7 +308,7 @@ export default function DocumentEditor() {
       case "conflict":
         return <span className="text-xs font-medium text-amber-600">Changed elsewhere</span>;
       default:
-        return <span className="text-xs font-medium text-gray-400">{isArchived ? "Archived" : "All changes saved"}</span>;
+        return <span className="text-xs font-medium text-ink-400">{isArchived ? "Archived" : "All changes saved"}</span>;
     }
   };
 
@@ -318,18 +319,18 @@ export default function DocumentEditor() {
 
         {loadError ? (
           <Card className="px-6 py-14 text-center">
-            <p className="font-display text-lg font-semibold text-navy-900">{loadError}</p>
+            <p className="font-display text-lg font-semibold text-ink-900">{loadError}</p>
             <Button variant="secondary" className="mt-5" onClick={() => navigate("/app/documents")}>
               <ArrowLeft size={16} /> Back to documents
             </Button>
           </Card>
         ) : saveState === "loading" && !serverRef.current ? (
           <div className="space-y-4" aria-busy="true" aria-label="Loading document">
-            <div className="animate-pulse rounded-3xl border border-navy-100 bg-white p-5">
-              <div className="h-7 w-64 rounded-lg bg-navy-100" />
-              <div className="mt-3 h-4 w-40 rounded bg-navy-50" />
+            <div className="animate-pulse rounded-xl border border-stone-100 bg-white p-5">
+              <div className="h-7 w-64 rounded-lg bg-stone-100" />
+              <div className="mt-3 h-4 w-40 rounded bg-paper-100" />
             </div>
-            <div className="min-h-[420px] animate-pulse rounded-3xl border border-navy-100 bg-white" />
+            <div className="min-h-[420px] animate-pulse rounded-xl border border-stone-100 bg-white" />
           </div>
         ) : (
           <>
@@ -348,17 +349,17 @@ export default function DocumentEditor() {
                   }}
                   placeholder="Untitled document"
                   aria-label="Document title"
-                  className="min-w-40 flex-1 rounded-lg bg-transparent px-2 py-1.5 font-display text-lg font-semibold text-navy-900 placeholder:text-gray-400 focus:bg-cream-50 focus:outline-none focus:ring-2 focus:ring-peach-100"
+                  className="min-w-40 flex-1 rounded-lg bg-transparent px-2 py-1.5 font-display text-lg font-semibold text-ink-900 placeholder:text-ink-300 focus:bg-paper-100 focus:outline-none focus:ring-2 focus:ring-forest-100"
                 />
                 <div className="flex items-center gap-3">
                   {statusPill()}
-                  <span className="hidden text-xs tabular-nums text-gray-500 sm:inline">
+                  <span className="hidden text-xs tabular-nums text-ink-400 sm:inline">
                     {words} words · {plainText.length} chars
                   </span>
                 </div>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-2.5">
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-gray-500">
+              <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-stone-100 pt-2.5">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-ink-400">
                   Type
                   <select
                     value={docType}
@@ -369,7 +370,7 @@ export default function DocumentEditor() {
                       scheduleSave();
                     }}
                     aria-label="Document type"
-                    className="rounded-lg border border-navy-100 bg-white px-2 py-1.5 text-xs font-semibold text-navy-900 focus:border-peach-400 focus:outline-none"
+                    className="rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-ink-900 focus:border-forest-400 focus:outline-none"
                   >
                     {Object.entries(DOCUMENT_TYPE_LABELS).map(([value, label]) => (
                       <option key={value} value={value}>{label}</option>
@@ -377,12 +378,12 @@ export default function DocumentEditor() {
                   </select>
                 </label>
                 {lastSavedAt && (
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-ink-300">
                     Last saved {formatSavedTime(lastSavedAt)}
                   </span>
                 )}
                 {isArchived && (
-                  <span className="rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                  <span className="rounded-full bg-paper-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-ink-400">
                     Archived
                   </span>
                 )}
@@ -400,7 +401,7 @@ export default function DocumentEditor() {
                     aria-haspopup="menu"
                     aria-expanded={menuOpen}
                     onClick={() => setMenuOpen((o) => !o)}
-                    className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-navy-50 hover:text-navy-900"
+                    className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-paper-100 hover:text-ink-900"
                   >
                     <MoreVertical size={18} />
                   </button>
@@ -412,14 +413,14 @@ export default function DocumentEditor() {
                         className="fixed inset-0 z-30 cursor-default"
                         onClick={() => setMenuOpen(false)}
                       />
-                      <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-56 overflow-hidden rounded-2xl border border-navy-100 bg-white py-1.5 shadow-card-hover">
+                      <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-56 overflow-hidden rounded-xl border border-stone-200 bg-white py-1.5 shadow-lift">
                         <MenuRow icon={<Files size={16} />} label="Duplicate document" onClick={() => void duplicate()} />
                         <MenuRow
                           icon={<Archive size={16} />}
                           label={isArchived ? "Restore from archive" : "Move to archive"}
                           onClick={() => void toggleArchive()}
                         />
-                        <div className="my-1.5 h-px bg-gray-100" />
+                        <div className="my-1.5 h-px bg-stone-100" />
                         <MenuRow
                           danger
                           icon={<Trash2 size={16} />}
@@ -437,7 +438,7 @@ export default function DocumentEditor() {
             </Card>
 
             {saveState === "conflict" && (
-              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-navy-900" role="alert">
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-ink-900" role="alert">
                 <p className="min-w-0 flex-1">
                   This document was changed in another tab or window. Your edits here are
                   preserved — reload the latest version, or overwrite it with yours.
@@ -454,7 +455,7 @@ export default function DocumentEditor() {
             )}
 
             {saveState === "failed" && (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                 Saving failed — check your connection and use <strong>Retry</strong> in the
                 toolbar. Your writing is still here and hasn't been lost.
               </div>
@@ -477,23 +478,39 @@ export default function DocumentEditor() {
         )}
       </div>
 
-      {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/50 px-4" role="dialog" aria-modal="true" aria-label="Delete document">
-          <Card className="w-full max-w-md p-6 shadow-card-hover">
-            <h3 className="font-display text-lg font-semibold text-navy-900">Delete this document?</h3>
-            <p className="mt-2 text-sm leading-relaxed text-gray-500">
-              “{title || "Untitled document"}” will be permanently deleted, including any
-              unsaved changes. This cannot be undone.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <Button variant="secondary" onClick={() => setConfirmDelete(false)}>Cancel</Button>
-              <Button variant="danger" disabled={busyAction} onClick={() => void confirmDeleteNow()}>
-                <Trash2 size={16} /> Delete permanently
-              </Button>
-            </div>
-          </Card>
+      <Modal
+        open={confirmDelete}
+        onClose={() => setConfirmDelete(false)}
+        title="Delete this document?"
+        description={`“${title || "Untitled document"}” will be permanently deleted, including any unsaved changes. This cannot be undone.`}
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => setConfirmDelete(false)}>Cancel</Button>
+          <Button variant="danger" disabled={busyAction} onClick={() => void confirmDeleteNow()}>
+            <Trash2 size={16} /> Delete permanently
+          </Button>
         </div>
-      )}
+      </Modal>
+
+      <Modal
+        open={confirmLeave}
+        onClose={() => setConfirmLeave(false)}
+        title="Leave without saving?"
+        description="This document has changes that couldn't be saved. Leave without saving them?"
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => setConfirmLeave(false)}>Stay and retry</Button>
+          <Button
+            variant="danger"
+            onClick={() => {
+              setConfirmLeave(false);
+              navigate("/app/documents");
+            }}
+          >
+            Leave without saving
+          </Button>
+        </div>
+      </Modal>
     </AppShell>
   );
 }
@@ -516,10 +533,10 @@ function MenuRow({
       onClick={onClick}
       className={cn(
         "flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm font-medium transition-colors",
-        danger ? "text-red-600 hover:bg-red-50" : "text-navy-800 hover:bg-cream-50",
+        danger ? "text-red-600 hover:bg-red-50" : "text-ink-800 hover:bg-paper-100",
       )}
     >
-      <span className={danger ? "text-red-500" : "text-gray-400"}>{icon}</span>
+      <span className={danger ? "text-red-500" : "text-ink-300"}>{icon}</span>
       {label}
     </button>
   );
