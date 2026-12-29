@@ -10,8 +10,8 @@ Baseline preserved: `d2de504` · Stage 1: `10adbcd` · Stage 2: `466ef28` · Not
 | 3 | Public: Landing, Pricing, Login/Register/Forgot/Reset | ✅ Complete (this commit) | Build pass; browser 21/22 (1 expectation corrected: new registrants honestly show 'No workspace assigned' — verified live 404 state) |
 | 4 | Dashboard, My Documents, Document Editor | ✅ Complete (this commit) | Build pass; browser 21/23 + focused overwrite retest PASS (2 initial FAILs were test-string issues: pill shows 'Saved', persistence + server version/content proved saves) |
 | 5 | AI Writing Studio | ✅ Complete (this commit) | Build pass; browser 49/51 + 2 explained (uppercase innerText test artefacts; selection re-verified with real keyboard). All 9 ops live on Groq in-browser |
-| 6 | Templates & Analytics | 🔄 In progress | — |
-| 7 | Admin_users & Settings | ⏳ Pending | — |
+| 6 | Templates & Analytics | ✅ Complete (this commit) | Build pass; browser E2E 25/25 + desktop/tablet/mobile screenshots (create→use→edit→delete lifecycle, search, category tabs, analytics stats/charts/org table, fresh-account empty state) |
+| 7 | Admin_users & Settings | 🔄 In progress | — |
 | 8 | Final consistency, legacy-token removal, full QA | ⏳ Pending | — |
 
 ## Stage notes
@@ -33,3 +33,8 @@ Dashboard: dark-forest greeting band (glow blobs + motivational filler removed),
 
 ### Stage 5 (2026-12-29)
 AI Studio restyled as a calm writing environment: Newsreader 17px/1.65 editor + result surfaces, unified forest AI-action toolbar (grouped Rewrite/Summarise/Tone option chips, org-default badge), slim honest banners (mock/unavailable/session/document-handoff), Improved/Original comparison tabs, serif analysis score with forest/amber/red bar semantics, editable output with copy/replace/undo/regenerate/apply flows unchanged, stale footer tip corrected. All 9 backend operations (grammar, improve, rewrite, restructure, summarise, tone, shorten, expand, analyse) verified live against Groq in Chromium (provider openai-compatible · openai/gpt-oss-120b, is_mock=false); all 8 tones in UI (Friendly/Formal run live); selection-aware mode verified with real keyboard selection; AI-to-document handoff verified end-to-end (apply persisted, API-checked, probe doc deleted). Screenshots in stage5-shots/.
+
+### Stage 6 (2026-12-29)
+Templates: single neutral category badge (`bg-forest-50 text-forest-700`) replacing the six-colour legacy set, featured system templates de-duplicated into a horizontal scroll strip (the separate "Recently used" section that duplicated All-grid cards was removed — recents still recorded, no longer rendered twice), forest active tab pills, editorial search field, Newsreader card previews, and delete/preview/editor dialogs migrated to the shared `Modal` (Escape/backdrop-closable, `bg-ink/50`). Analytics: five floating icon cards replaced by one hairline-divided stat row (Fraunces tabular numerals, real backend numbers), both BarCharts themed via new shared `lib/chartTheme.ts` (sage activity / forest by-type, Stone grid, muted axis, shared tooltip style), empty state CTAs now use the shared Button, Admin-only organisation table retained with honest "AI generations aren't stored" footer unchanged. Backend untouched. Browser-verified E2E 25/25: personal template create → preview (body shown) → Use Template (navigates to editor with template content) → edit → delete lifecycle, exact-title search, category tab counts, analytics stats/charts/org-wide table as Admin, fresh-account zero-data empty state, responsive desktop/tablet/mobile. Screenshots in stage6-shots/.
+
+Note (pre-existing, not touched): template search is exact-phrase on title/description/content (`needle in title`), so partial-word queries like "proposal" return 0 — shipped backend behaviour, unchanged in this stage.
