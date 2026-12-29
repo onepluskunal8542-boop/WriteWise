@@ -65,7 +65,7 @@ const PLAN_LABELS: Record<string, string> = {
 };
 
 const selectClass =
-  "h-11 w-full rounded-xl border border-navy-200 bg-white px-3.5 text-sm text-navy-900 focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/50 disabled:bg-gray-50 disabled:text-gray-500";
+  "h-11 w-full rounded-lg border border-stone-200 bg-white px-3.5 text-sm text-ink-900 focus:border-forest-400 focus:outline-none focus:ring-2 focus:ring-forest-100 disabled:bg-paper-100 disabled:text-ink-400";
 
 function OrganisationCard() {
   const [org, setOrg] = useState<OrganizationSettings | null>(null);
@@ -173,17 +173,17 @@ function OrganisationCard() {
 
   return (
     <Card className="p-6">
-      <h2 className="font-display text-lg font-semibold text-navy-900">Organisation</h2>
-      <p className="mt-1 text-sm text-gray-500">
+      <h2 className="font-display text-lg font-semibold text-ink-900">Organisation</h2>
+      <p className="mt-1 text-sm text-ink-400">
         Your workspace profile and the writing defaults applied across WriteWise.
       </p>
 
       {loading ? (
-        <p className="mt-6 text-sm text-gray-500" role="status">
+        <p className="mt-6 text-sm text-ink-400" role="status">
           Loading organisation settings…
         </p>
       ) : noOrganisation ? (
-        <p className="mt-6 rounded-xl bg-cream px-4 py-3 text-sm text-gray-600" role="status">
+        <p className="mt-6 rounded-xl bg-paper-100 px-4 py-3 text-sm text-ink-500" role="status">
           No organisation is assigned to your account yet. Organisation settings will appear
           here once an admin adds you to a workspace.
         </p>
@@ -207,7 +207,7 @@ function OrganisationCard() {
             maxLength={200}
           />
           <div>
-            <label htmlFor="org-description" className="mb-1.5 block text-sm font-medium text-navy-800">
+            <label htmlFor="org-description" className="mb-1.5 block text-sm font-medium text-ink-800">
               Description
             </label>
             <textarea
@@ -218,7 +218,7 @@ function OrganisationCard() {
               maxLength={1000}
               disabled={!canEdit}
               placeholder="A short description of what the organisation does…"
-              className="w-full rounded-xl border border-navy-200 bg-white px-3.5 py-3 text-sm text-navy-900 placeholder:text-gray-400 transition focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/50 disabled:bg-gray-50 disabled:text-gray-500"
+              className="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-3 text-sm text-ink-900 placeholder:text-ink-300 transition focus:border-forest-400 focus:outline-none focus:ring-2 focus:ring-forest-100 disabled:bg-paper-100 disabled:text-ink-400"
             />
           </div>
           <Input
@@ -232,24 +232,24 @@ function OrganisationCard() {
             hint={canEdit ? undefined : "Only organisation admins can change these settings."}
           />
 
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-500">
             <span>
-              <span className="font-medium text-navy-800">Plan:</span>{" "}
+              <span className="font-medium text-ink-800">Plan:</span>{" "}
               {PLAN_LABELS[org.plan] ?? org.plan}
             </span>
             <span aria-hidden="true">·</span>
             <span>Billing is not enabled yet — nothing is charged.</span>
             <Link
               to="/pricing"
-              className="font-semibold text-peach-600 underline-offset-2 hover:text-peach-700 hover:underline"
+              className="font-semibold text-forest-600 underline-offset-2 hover:text-forest-700 hover:underline"
             >
               View pricing
             </Link>
           </p>
 
-          <div className="grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-3">
+          <div className="grid gap-4 border-t border-stone-100 pt-5 sm:grid-cols-3">
             <div>
-              <label htmlFor="org-tone" className="mb-1.5 block text-sm font-medium text-navy-800">
+              <label htmlFor="org-tone" className="mb-1.5 block text-sm font-medium text-ink-800">
                 Default writing tone
               </label>
               <select
@@ -267,7 +267,7 @@ function OrganisationCard() {
               </select>
             </div>
             <div>
-              <label htmlFor="org-language" className="mb-1.5 block text-sm font-medium text-navy-800">
+              <label htmlFor="org-language" className="mb-1.5 block text-sm font-medium text-ink-800">
                 Default language
               </label>
               <select
@@ -285,7 +285,7 @@ function OrganisationCard() {
               </select>
             </div>
             <div>
-              <label htmlFor="org-doc-type" className="mb-1.5 block text-sm font-medium text-navy-800">
+              <label htmlFor="org-doc-type" className="mb-1.5 block text-sm font-medium text-ink-800">
                 Default document type
               </label>
               <select
@@ -310,11 +310,11 @@ function OrganisationCard() {
                 {saving ? "Saving…" : "Save organisation settings"}
               </Button>
               {dirty && !saving && (
-                <span className="text-xs text-gray-500">You have unsaved changes.</span>
+                <span className="text-xs text-ink-400">You have unsaved changes.</span>
               )}
             </div>
           ) : (
-            <p className="-mt-1 text-xs text-gray-500">
+            <p className="-mt-1 text-xs text-ink-400">
               Only organisation admins can change these settings. You can view them here.
             </p>
           )}
@@ -327,7 +327,7 @@ function OrganisationCard() {
         </p>
       )}
       {saveSuccess && (
-        <p className="mt-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700" role="status">
+        <p className="mt-4 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-forest-800" role="status">
           {saveSuccess}
         </p>
       )}
@@ -377,12 +377,12 @@ export default function Settings() {
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         <div>
           <h1 className="font-display text-2xl font-semibold text-ink-900">Settings</h1>
-          <p className="mt-1 text-sm text-gray-500">Manage your account information</p>
+          <p className="mt-1 text-sm text-ink-400">Manage your account information</p>
         </div>
 
         <Card className="p-6">
-          <h2 className="font-display text-lg font-semibold text-navy-900">Profile</h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <h2 className="font-display text-lg font-semibold text-ink-900">Profile</h2>
+          <p className="mt-1 text-sm text-ink-400">
             Your display name appears in the sidebar and on your dashboard.
           </p>
 
@@ -395,7 +395,7 @@ export default function Settings() {
               required
             />
             <Input label="Email address" value={user.email} disabled readOnly />
-            <p className="-mt-2 text-xs text-gray-500">
+            <p className="-mt-2 text-xs text-ink-400">
               Email address is used to sign in and cannot be changed here.
             </p>
             <div className="flex items-center gap-3">
@@ -411,7 +411,7 @@ export default function Settings() {
             </p>
           )}
           {success && (
-            <p className="mt-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700" role="status">
+            <p className="mt-4 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-forest-800" role="status">
               {success}
             </p>
           )}
@@ -420,32 +420,32 @@ export default function Settings() {
         <OrganisationCard />
 
         <Card className="p-6">
-          <h2 className="font-display text-lg font-semibold text-navy-900">Account</h2>
+          <h2 className="font-display text-lg font-semibold text-ink-900">Account</h2>
           <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-gray-500">Current role</dt>
-              <dd className="mt-1 font-medium text-navy-900">
+              <dt className="text-ink-400">Current role</dt>
+              <dd className="mt-1 font-medium text-ink-900">
                 {practicalRoleLabel(user.role)}
-                <span className="ml-2 rounded-full bg-lavender-100 px-2 py-0.5 text-[11px] font-semibold text-lavender-700">
+                <span className="ml-2 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-ink-500">
                   {user.role}
                 </span>
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500">Account status</dt>
-              <dd className="mt-1 font-medium text-navy-900">
+              <dt className="text-ink-400">Account status</dt>
+              <dd className="mt-1 font-medium text-ink-900">
                 {user.is_active ? "Active" : "Inactive"}
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500">Member since</dt>
-              <dd className={cn("mt-1 font-medium text-navy-900")}>
+              <dt className="text-ink-400">Member since</dt>
+              <dd className={cn("mt-1 font-medium text-ink-900")}>
                 {formatJoinDate(user.created_at)}
               </dd>
             </div>
           </dl>
 
-          <div className="mt-6 border-t border-gray-100 pt-5">
+          <div className="mt-6 border-t border-stone-100 pt-5">
             <Button variant="secondary" onClick={() => void handleLogout()}>
               <LogOut size={16} /> Log out
             </Button>
