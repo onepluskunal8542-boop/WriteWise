@@ -9,8 +9,8 @@ Baseline preserved: `d2de504` · Stage 1: `10adbcd` · Stage 2: `466ef28` · Not
 | 2 | App shell, forest sidebar, real workspace, responsive nav | ✅ Complete (`466ef28`) | Build pass; browser E2E 44/44; user approved |
 | 3 | Public: Landing, Pricing, Login/Register/Forgot/Reset | ✅ Complete (this commit) | Build pass; browser 21/22 (1 expectation corrected: new registrants honestly show 'No workspace assigned' — verified live 404 state) |
 | 4 | Dashboard, My Documents, Document Editor | ✅ Complete (this commit) | Build pass; browser 21/23 + focused overwrite retest PASS (2 initial FAILs were test-string issues: pill shows 'Saved', persistence + server version/content proved saves) |
-| 5 | AI Writing Studio | 🔄 In progress | — |
-| 6 | Templates & Analytics | ⏳ Pending | — |
+| 5 | AI Writing Studio | ✅ Complete (this commit) | Build pass; browser 49/51 + 2 explained (uppercase innerText test artefacts; selection re-verified with real keyboard). All 9 ops live on Groq in-browser |
+| 6 | Templates & Analytics | 🔄 In progress | — |
 | 7 | Admin_users & Settings | ⏳ Pending | — |
 | 8 | Final consistency, legacy-token removal, full QA | ⏳ Pending | — |
 
@@ -30,3 +30,6 @@ Landing rewritten editorial (Fraunces hero, labelled product-preview ToneDemo wi
 
 ### Stage 4 (2026-12-29)
 Dashboard: dark-forest greeting band (glow blobs + motivational filler removed), one hairline-divided stat row with real backend numbers, neutral type badges, quiet quick actions. Documents: editorial toolbar (search/selects/segmented/view toggle in forest+stone), unified neutral TypeBadge, forest kebab menus, skeleton/empty states restyled, rename+delete migrated to shared Modal. Editor: Newsreader 17px/1.65 writing surface (RichTextEditor restyled), slim toolbar with forest status pills + word/char counters, delete + leave-without-saving migrated to shared Modal (window.confirm eliminated). Autosave/version logic untouched. Browser-verified: search/filter/sort/pagination, grid/list, rename/duplicate/archive/restore, autosave persistence across reload, 409 conflict banner -> custom leave modal -> overwrite saves (server version/content confirmed), editor delete modal. Probe docs cleaned up. Screenshots in stage4-shots/.
+
+### Stage 5 (2026-12-29)
+AI Studio restyled as a calm writing environment: Newsreader 17px/1.65 editor + result surfaces, unified forest AI-action toolbar (grouped Rewrite/Summarise/Tone option chips, org-default badge), slim honest banners (mock/unavailable/session/document-handoff), Improved/Original comparison tabs, serif analysis score with forest/amber/red bar semantics, editable output with copy/replace/undo/regenerate/apply flows unchanged, stale footer tip corrected. All 9 backend operations (grammar, improve, rewrite, restructure, summarise, tone, shorten, expand, analyse) verified live against Groq in Chromium (provider openai-compatible · openai/gpt-oss-120b, is_mock=false); all 8 tones in UI (Friendly/Formal run live); selection-aware mode verified with real keyboard selection; AI-to-document handoff verified end-to-end (apply persisted, API-checked, probe doc deleted). Screenshots in stage5-shots/.

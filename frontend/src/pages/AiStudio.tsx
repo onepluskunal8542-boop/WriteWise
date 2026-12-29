@@ -93,8 +93,8 @@ function busyLabel(payload: AiAssistPayload): string {
 }
 
 function scoreBarClass(score: number): string {
-  if (score >= 80) return "bg-green-500";
-  if (score >= 60) return "bg-peach-500";
+  if (score >= 80) return "bg-forest-500";
+  if (score >= 60) return "bg-amber-500";
   return "bg-red-400";
 }
 
@@ -371,7 +371,7 @@ export default function AiStudio() {
   const groupButtonClass = (group: Exclude<Group, null>) =>
     cn(
       activeGroup === group &&
-        "border-peach-400 bg-peach-50 text-navy-900 hover:bg-peach-100",
+        "border-forest-400 bg-forest-50 text-forest-800 hover:bg-forest-100",
     );
 
   return (
@@ -380,10 +380,10 @@ export default function AiStudio() {
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-semibold text-navy-900">
+            <h1 className="font-display text-3xl font-semibold text-ink-900">
               WriteWise AI Studio
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-gray-500">
+            <p className="mt-1 max-w-xl text-sm text-ink-500">
               Paste your draft, choose an AI action, then copy or replace —
               every result stays editable until you decide.
             </p>
@@ -400,8 +400,8 @@ export default function AiStudio() {
 
         {/* Mode banners */}
         {status?.is_mock && (
-          <div className="flex items-start gap-3 rounded-2xl border border-peach-300 bg-peach-50 px-4 py-3 text-sm text-navy-900" role="status">
-            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-peach-600" />
+          <div className="flex items-start gap-3 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-ink-800" role="status">
+            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-forest-600" />
             <p>
               <strong>Demo mode:</strong> no AI provider key is configured on this
               server, so results below are mock responses for exploring the Studio —
@@ -411,7 +411,7 @@ export default function AiStudio() {
           </div>
         )}
         {aiUnavailable && (
-          <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" />
             <p>
               AI assistance is not configured on this server yet. Set{" "}
@@ -422,8 +422,8 @@ export default function AiStudio() {
         )}
 
         {statusError && (
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-peach-300 bg-peach-50 px-4 py-3 text-sm text-navy-900" role="alert">
-            <AlertTriangle size={18} className="shrink-0 text-peach-600" />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-ink-800" role="alert">
+            <AlertTriangle size={18} className="shrink-0 text-forest-600" />
             <p className="min-w-0 flex-1">
               {statusError === "session" ? (
                 <>
@@ -452,8 +452,8 @@ export default function AiStudio() {
         )}
 
         {documentId && docTitle && (
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-lavender-300 bg-lavender-100/60 px-4 py-3 text-sm text-navy-900" role="status">
-            <FileText size={18} className="shrink-0 text-lavender-600" />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-forest-200 bg-sage-light px-4 py-3 text-sm text-ink-800" role="status">
+            <FileText size={18} className="shrink-0 text-forest-600" />
             <p className="min-w-0 flex-1">
               Working on document <strong className="font-semibold">{docTitle}</strong>. Nothing
               is saved back until you click <strong className="font-semibold">Apply to document</strong> on a result.
@@ -466,15 +466,15 @@ export default function AiStudio() {
 
         {/* AI action toolbar */}
         <Card className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">
             AI actions{selectionMode ? " — applies to your selection" : ""}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant="secondary" {...actionButtonProps} onClick={() => runWith({ operation: "improve" })}>
-              <Sparkles size={16} className="text-peach-500" /> Improve Writing
+              <Sparkles size={16} className="text-forest-600" /> Improve Writing
             </Button>
             <Button variant="secondary" {...actionButtonProps} onClick={() => runWith({ operation: "grammar" })}>
-              <Type size={16} className="text-navy-700" /> Fix Grammar
+              <Type size={16} className="text-forest-600" /> Fix Grammar
             </Button>
             <Button
               variant="secondary"
@@ -483,7 +483,7 @@ export default function AiStudio() {
               onClick={() => toggleGroup("rewrite")}
               aria-expanded={activeGroup === "rewrite"}
             >
-              <PenLine size={16} className="text-navy-700" /> Rewrite
+              <PenLine size={16} className="text-forest-600" /> Rewrite
             </Button>
             <Button
               variant="secondary"
@@ -492,13 +492,13 @@ export default function AiStudio() {
               onClick={() => toggleGroup("summarise")}
               aria-expanded={activeGroup === "summarise"}
             >
-              <FileText size={16} className="text-navy-700" /> Summarise
+              <FileText size={16} className="text-forest-600" /> Summarise
             </Button>
             <Button variant="secondary" {...actionButtonProps} onClick={() => runWith({ operation: "shorten" })}>
-              <Scissors size={16} className="text-navy-700" /> Shorten
+              <Scissors size={16} className="text-forest-600" /> Shorten
             </Button>
             <Button variant="secondary" {...actionButtonProps} onClick={() => runWith({ operation: "expand" })}>
-              <Maximize2 size={16} className="text-navy-700" /> Expand
+              <Maximize2 size={16} className="text-forest-600" /> Expand
             </Button>
             <Button
               variant="secondary"
@@ -507,16 +507,16 @@ export default function AiStudio() {
               onClick={() => toggleGroup("tone")}
               aria-expanded={activeGroup === "tone"}
             >
-              <MessageSquare size={16} className="text-navy-700" /> Change Tone
+              <MessageSquare size={16} className="text-forest-600" /> Change Tone
             </Button>
             <Button variant="secondary" {...actionButtonProps} onClick={() => runWith({ operation: "analyse" })}>
-              <BarChart3 size={16} className="text-lavender-600" /> Analyse Writing
+              <BarChart3 size={16} className="text-forest-600" /> Analyse Writing
             </Button>
           </div>
 
           {activeGroup === "rewrite" && (
             <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Rewrite styles">
-              <span className="text-xs font-medium text-gray-500">Rewrite as:</span>
+              <span className="text-xs font-medium text-ink-500">Rewrite as:</span>
               {REWRITE_STYLES.map((option) => (
                 <button
                   key={option.label}
@@ -529,7 +529,7 @@ export default function AiStudio() {
                         : { operation: "rewrite", style: option.style },
                     )
                   }
-                  className="rounded-full border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-800 transition-colors hover:border-peach-400 hover:bg-peach-50 disabled:opacity-50"
+                  className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-800 transition-colors hover:border-forest-400 hover:bg-forest-50 disabled:opacity-50"
                 >
                   {option.label}
                 </button>
@@ -539,14 +539,14 @@ export default function AiStudio() {
 
           {activeGroup === "summarise" && (
             <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Summary styles">
-              <span className="text-xs font-medium text-gray-500">Summarise as:</span>
+              <span className="text-xs font-medium text-ink-500">Summarise as:</span>
               {SUMMARY_STYLES.map((option) => (
                 <button
                   key={option.label}
                   type="button"
                   disabled={busyNow || aiUnavailable}
                   onClick={() => runWith({ operation: "summarise", style: option.style })}
-                  className="rounded-full border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-800 transition-colors hover:border-peach-400 hover:bg-peach-50 disabled:opacity-50"
+                  className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-800 transition-colors hover:border-forest-400 hover:bg-forest-50 disabled:opacity-50"
                 >
                   {option.label}
                 </button>
@@ -556,7 +556,7 @@ export default function AiStudio() {
 
           {activeGroup === "tone" && (
             <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Tone options">
-              <span className="text-xs font-medium text-gray-500">Rewrite in a… tone:</span>
+              <span className="text-xs font-medium text-ink-500">Rewrite in a… tone:</span>
               {TONES.map((tone) => (
                 <button
                   key={tone.value}
@@ -568,18 +568,18 @@ export default function AiStudio() {
                       : undefined
                   }
                   onClick={() => runWith({ operation: "tone", tone: tone.value })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-800 transition-colors hover:border-peach-400 hover:bg-peach-50 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-800 transition-colors hover:border-forest-400 hover:bg-forest-50 disabled:opacity-50"
                 >
                   {tone.label}
                   {tone.value === orgTone && (
-                    <span className="rounded-full bg-lavender-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-lavender-600">
+                    <span className="rounded-full bg-sage px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-forest-800">
                       Org default
                     </span>
                   )}
                 </button>
               ))}
               {orgLanguage && orgLanguage !== "en" && (
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-ink-400">
                   Results will be written in{" "}
                   {orgLanguage === "hi"
                     ? "Hindi"
@@ -599,9 +599,9 @@ export default function AiStudio() {
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
           {/* Editor */}
           <Card className="flex flex-col">
-            <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
-              <h3 className="font-display text-base font-semibold text-navy-900">Your writing</h3>
-              <p className={cn("text-xs tabular-nums", overLimit ? "font-semibold text-red-600" : "text-gray-500")}>
+            <div className="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-3">
+              <h3 className="font-display text-base font-semibold text-ink-900">Your writing</h3>
+              <p className={cn("text-xs tabular-nums", overLimit ? "font-semibold text-red-600" : "text-ink-400")}>
                 {countWords(text)} words · {text.length} characters
               </p>
             </div>
@@ -619,15 +619,15 @@ export default function AiStudio() {
               }}
               placeholder={"Paste or type your text here…\n\nTip: select part of your text afterwards and the AI will work on just that section."}
               aria-label="Your writing"
-              className="min-h-[320px] w-full flex-1 resize-y bg-transparent px-5 py-4 text-[15px] leading-relaxed text-navy-900 placeholder:text-gray-400 focus:outline-none"
+              className="min-h-[420px] w-full flex-1 resize-y bg-transparent px-5 py-4 font-editor text-[17px] leading-[1.65] text-ink-900 placeholder:text-ink-300 focus:outline-none sm:px-6"
             />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-100 px-5 py-3 text-xs text-gray-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-stone-100 px-5 py-3 text-xs text-ink-500">
               {selectionMode ? (
                 <>
-                  <span className="font-medium text-navy-800">
+                  <span className="font-medium text-ink-800">
                     Selected text: {countWords(targetText)} words — AI actions use this selection.
                   </span>
-                  <button type="button" onClick={useAllText} className="font-semibold text-peach-600 hover:text-peach-700">
+                  <button type="button" onClick={useAllText} className="font-semibold text-forest-600 hover:text-forest-700">
                     Use all text instead
                   </button>
                 </>
@@ -644,16 +644,16 @@ export default function AiStudio() {
 
           {/* Output */}
           <Card className="flex flex-col" aria-busy={busyNow}>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
-              <h3 className="font-display text-base font-semibold text-navy-900">AI result</h3>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 px-5 py-3">
+              <h3 className="font-display text-base font-semibold text-ink-900">AI result</h3>
               {result && (
                 <div className="flex items-center gap-2">
                   {result.is_mock && (
-                    <span className="rounded-full bg-peach-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-peach-600">
+                    <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-ink-500">
                       Mock response
                     </span>
                   )}
-                  <div className="inline-flex rounded-full bg-cream p-1" role="tablist" aria-label="Result view">
+                  <div className="inline-flex rounded-full bg-paper-100 p-1" role="tablist" aria-label="Result view">
                     {(["result", "original"] as const).map((view) => (
                       <button
                         key={view}
@@ -663,7 +663,7 @@ export default function AiStudio() {
                         onClick={() => setTab(view)}
                         className={cn(
                           "rounded-full px-3 py-1 text-xs font-semibold transition-colors",
-                          tab === view ? "bg-white text-navy-900 shadow-sm" : "text-gray-500 hover:text-navy-800",
+                          tab === view ? "bg-white text-ink-900 shadow-sm" : "text-ink-400 hover:text-ink-800",
                         )}
                       >
                         {view === "result" ? "Improved" : "Original"}
@@ -677,16 +677,16 @@ export default function AiStudio() {
             <div className="flex flex-1 flex-col">
               {busyNow ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-10 text-center">
-                  <span className="h-10 w-10 animate-spin rounded-full border-4 border-navy-100 border-t-peach-500" aria-hidden="true" />
-                  <p className="text-sm font-medium text-navy-800">{busy}</p>
-                  <p className="text-xs text-gray-500">You can keep editing on the left while we work.</p>
+                  <span className="h-10 w-10 animate-spin rounded-full border-4 border-stone-200 border-t-forest-500" aria-hidden="true" />
+                  <p className="text-sm font-medium text-ink-800">{busy}</p>
+                  <p className="text-xs text-ink-400">You can keep editing on the left while we work.</p>
                 </div>
               ) : error ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-10 text-center">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500">
                     <AlertTriangle size={22} />
                   </span>
-                  <p className="max-w-sm text-sm text-navy-900" role="alert">{error}</p>
+                  <p className="max-w-sm text-sm text-ink-900" role="alert">{error}</p>
                   {lastRequest && !aiUnavailable && (
                     <Button variant="secondary" onClick={() => void run(lastRequest, processedRange ?? currentRange())}>
                       <RefreshCw size={16} /> Try again
@@ -695,20 +695,20 @@ export default function AiStudio() {
                 </div>
               ) : !result ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-10 text-center">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-lavender-100 text-lavender-600">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-forest-600">
                     <Sparkles size={22} />
                   </span>
-                  <p className="font-display text-base font-semibold text-navy-900">
+                  <p className="font-display text-base font-semibold text-ink-900">
                     Your AI result will appear here
                   </p>
-                  <p className="max-w-sm text-sm leading-relaxed text-gray-500">
-                    Try <strong className="font-semibold text-navy-800">Improve Writing</strong> for a polished
-                    version, <strong className="font-semibold text-navy-800">Fix Grammar</strong> for corrections,
-                    or <strong className="font-semibold text-navy-800">Analyse Writing</strong> for scores and feedback.
+                  <p className="max-w-sm text-sm leading-relaxed text-ink-500">
+                    Try <strong className="font-semibold text-ink-800">Improve Writing</strong> for a polished
+                    version, <strong className="font-semibold text-ink-800">Fix Grammar</strong> for corrections,
+                    or <strong className="font-semibold text-ink-800">Analyse Writing</strong> for scores and feedback.
                   </p>
                 </div>
               ) : tab === "original" ? (
-                <div className="min-h-[320px] flex-1 overflow-y-auto whitespace-pre-wrap px-5 py-4 text-[15px] leading-relaxed text-gray-600">
+                <div className="min-h-[420px] flex-1 overflow-y-auto whitespace-pre-wrap px-5 py-4 font-editor text-[17px] leading-[1.65] text-ink-500 sm:px-6">
                   {result.original_text}
                 </div>
               ) : (
@@ -717,24 +717,24 @@ export default function AiStudio() {
                     value={resultText}
                     onChange={(e) => setResultText(e.target.value)}
                     aria-label="AI-improved text (editable)"
-                    className="min-h-[220px] w-full flex-1 resize-y bg-transparent px-5 py-4 text-[15px] leading-relaxed text-navy-900 focus:outline-none"
+                    className="min-h-[300px] w-full flex-1 resize-y bg-transparent px-5 py-4 font-editor text-[17px] leading-[1.65] text-ink-900 focus:outline-none sm:px-6"
                   />
 
                   {result.analysis && (
-                    <div className="border-t border-gray-100 px-5 py-4">
+                    <div className="border-t border-stone-100 px-5 py-4">
                       <div className="flex items-center gap-4">
-                        <p className="font-display text-4xl font-semibold text-navy-900">
+                        <p className="font-display text-4xl font-semibold tabular-nums text-ink-900">
                           {result.analysis.overall_score}
-                          <span className="text-base font-medium text-gray-400"> /100</span>
+                          <span className="text-base font-medium text-ink-300"> /100</span>
                         </p>
                         <div className="min-w-0 flex-1">
-                          <div className="h-2.5 overflow-hidden rounded-full bg-navy-100">
+                          <div className="h-2.5 overflow-hidden rounded-full bg-stone-100">
                             <div
                               className={cn("h-full rounded-full transition-all", scoreBarClass(result.analysis.overall_score))}
                               style={{ width: `${result.analysis.overall_score}%` }}
                             />
                           </div>
-                          <p className="mt-1.5 text-xs text-gray-500">Overall writing quality</p>
+                          <p className="mt-1.5 text-xs text-ink-400">Overall writing quality</p>
                         </div>
                       </div>
                       <dl className="mt-4 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2">
@@ -748,29 +748,29 @@ export default function AiStudio() {
                           ] as const
                         ).map(([label, value]) => (
                           <div key={label}>
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">{label}</dt>
-                            <dd className="mt-0.5 text-navy-800">{value}</dd>
+                            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-400">{label}</dt>
+                            <dd className="mt-0.5 text-ink-800">{value}</dd>
                           </div>
                         ))}
                       </dl>
                       {result.analysis.suggestions.length > 0 && (
                         <ul className="mt-4 space-y-1.5">
                           {result.analysis.suggestions.map((tip, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-navy-800">
-                              <Check size={16} className="mt-0.5 shrink-0 text-peach-500" /> {tip}
+                            <li key={i} className="flex items-start gap-2 text-sm text-ink-800">
+                              <Check size={16} className="mt-0.5 shrink-0 text-forest-500" /> {tip}
                             </li>
                           ))}
                         </ul>
                       )}
-                      <p className="mt-3 text-xs italic text-gray-400">
+                      <p className="mt-3 text-xs italic text-ink-300">
                         This is an AI-generated writing assessment, not an objective academic grade.
                       </p>
                     </div>
                   )}
 
                   {result.explanation && (
-                    <div className="mx-5 mb-4 flex items-start gap-2.5 rounded-2xl bg-lavender-100/70 px-4 py-3 text-sm text-navy-800">
-                      <Sparkles size={16} className="mt-0.5 shrink-0 text-lavender-600" />
+                    <div className="mx-5 mb-4 flex items-start gap-2.5 rounded-xl bg-forest-50 px-4 py-3 text-sm text-ink-800">
+                      <Sparkles size={16} className="mt-0.5 shrink-0 text-forest-600" />
                       <p>{result.explanation}</p>
                     </div>
                   )}
@@ -778,8 +778,8 @@ export default function AiStudio() {
                   {result.suggestions.length > 0 && (
                     <ul className="space-y-1.5 px-5 pb-4">
                       {result.suggestions.map((tip, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                          <Check size={16} className="mt-0.5 shrink-0 text-peach-500" /> {tip}
+                        <li key={i} className="flex items-start gap-2 text-sm text-ink-600">
+                          <Check size={16} className="mt-0.5 shrink-0 text-forest-500" /> {tip}
                         </li>
                       ))}
                     </ul>
@@ -789,7 +789,7 @@ export default function AiStudio() {
             </div>
 
             {result && !busyNow && (
-              <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 px-5 py-3.5">
+              <div className="flex flex-wrap items-center gap-2 border-t border-stone-100 px-5 py-3.5">
                 <Button variant="primary" size="sm" onClick={() => void copyResult()}>
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                   {copied ? "Copied!" : "Copy result"}
@@ -821,14 +821,14 @@ export default function AiStudio() {
                       <button
                         type="button"
                         onClick={() => navigate(`/app/documents/${documentId}`)}
-                        className="text-sm font-semibold text-peach-600 underline-offset-2 hover:text-peach-700 hover:underline"
+                        className="text-sm font-semibold text-forest-600 underline-offset-2 hover:text-forest-700 hover:underline"
                       >
                         View document →
                       </button>
                     )}
                   </>
                 )}
-                <span className="ml-auto text-[11px] text-gray-400">
+                <span className="ml-auto text-[11px] text-ink-300">
                   via {result.provider} · {result.model}
                 </span>
               </div>
@@ -836,9 +836,9 @@ export default function AiStudio() {
           </Card>
         </div>
 
-        <p className="text-xs leading-relaxed text-gray-500">
-          Tip: after generating, you can edit the result on the right before copying it or
-          replacing your original text. Documents, history and cloud saving arrive in the next phase.
+        <p className="text-xs leading-relaxed text-ink-400">
+          Tip: edit the result before copying or replacing. AI results are not saved
+          automatically — they enter your document only when you apply, copy or replace.
         </p>
       </div>
     </AppShell>
