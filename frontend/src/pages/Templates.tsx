@@ -4,11 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  getAppNavItems,
-  isAdminRole,
-  practicalRoleLabel,
-} from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -70,7 +65,7 @@ function rememberRecent(id: string) {
 }
 
 export default function Templates() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [items, setItems] = useState<TemplateOut[]>([]);
@@ -228,19 +223,11 @@ export default function Templates() {
   );
 
   return (
-    <AppShell
-      title="Templates"
-      subtitle="Start from a proven structure, then make it yours"
-      navItems={getAppNavItems(isAdminRole(user.role))}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy-900">Templates Library</h2>
+            <h1 className="font-display text-2xl font-semibold text-navy-900">Templates Library</h1>
             <p className="mt-1 text-sm text-gray-500">
               {items.length} {items.length === 1 ? "template" : "templates"}
               {tab.kind === "mine" ? " — yours only" : ""}

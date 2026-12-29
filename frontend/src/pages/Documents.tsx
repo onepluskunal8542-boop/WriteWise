@@ -3,11 +3,6 @@ import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  getAppNavItems,
-  isAdminRole,
-  practicalRoleLabel,
-} from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -83,7 +78,7 @@ const selectClass =
   "rounded-xl border border-navy-100 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-100";
 
 export default function Documents() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [items, setItems] = useState<DocumentOut[]>([]);
@@ -317,19 +312,11 @@ export default function Documents() {
   );
 
   return (
-    <AppShell
-      title="My Documents"
-      subtitle="Create, organise and revisit your writing"
-      navItems={getAppNavItems(isAdminRole(user.role))}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy-900">My Documents</h2>
+            <h1 className="font-display text-2xl font-semibold text-navy-900">My Documents</h1>
             <p className="mt-1 text-sm text-gray-500">
               {total} {total === 1 ? "document" : "documents"}
               {archivedMode === "archived" ? " in archive" : ""}

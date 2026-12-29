@@ -127,20 +127,16 @@ export default function DesignSystem() {
   }, []);
 
   return (
-    <AppShell
-      title="Design System"
-      subtitle="Phase 1 foundation — tokens, components and application shell"
-      navItems={NAV_ITEMS}
-    >
-      <div className="space-y-6">
+    <AppShell navItems={NAV_ITEMS}>
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Intro */}
         <Card className="border-peach-200 bg-peach-50/60">
           <CardContent className="py-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-2xl">
-                <h2 className="font-display text-2xl font-bold text-navy-950">
+                <h1 className="font-display text-2xl font-bold text-navy-950">
                   WriteWise UI foundation
-                </h2>
+                </h1>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
                   Every module in the next 11 phases is built from this system: deep-navy
                   navigation, warm-peach primary actions, cream backgrounds, white cards,

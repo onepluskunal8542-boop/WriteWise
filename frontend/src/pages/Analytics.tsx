@@ -12,11 +12,7 @@ import {
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  getAppNavItems,
-  isAdminRole,
-  practicalRoleLabel,
-} from "@/components/layout/navItems";
+import { isAdminRole } from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Archive, FileText, Layers, PenLine } from "@/components/ui/icons";
@@ -37,7 +33,7 @@ import {
  * server-side, so they are deliberately not counted or estimated here.
  */
 export default function Analytics() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [data, setData] = useState<AnalyticsSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -144,16 +140,15 @@ export default function Analytics() {
     : [];
 
   return (
-    <AppShell
-      title="Analytics"
-      subtitle="Your writing activity, from your saved documents"
-      navItems={getAppNavItems(isAdmin)}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div>
+          <h1 className="font-display text-2xl font-semibold text-ink-900">Analytics</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Your writing activity, from your saved documents
+          </p>
+        </div>
+
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" role="status" aria-label="Loading analytics">
             {[0, 1, 2, 3, 4].map((i) => (

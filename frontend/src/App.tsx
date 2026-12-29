@@ -92,7 +92,7 @@ export default function App() {
           <ProtectedRoute>
             <Suspense
               fallback={
-                <div className="min-h-screen bg-cream px-6 py-10 text-sm text-gray-500">
+                <div className="min-h-screen bg-paper px-6 py-10 text-sm text-gray-500">
                   Loading editor…
                 </div>
               }
@@ -116,7 +116,7 @@ export default function App() {
           <ProtectedRoute>
             <Suspense
               fallback={
-                <div className="min-h-screen bg-cream px-6 py-10 text-sm text-gray-500">
+                <div className="min-h-screen bg-paper px-6 py-10 text-sm text-gray-500">
                   Loading analytics…
                 </div>
               }

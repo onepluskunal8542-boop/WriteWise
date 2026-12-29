@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
-import { getAppNavItems, practicalRoleLabel } from "@/components/layout/navItems";
+import { practicalRoleLabel } from "@/components/layout/navItems";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -31,7 +31,7 @@ function roleBadgeClass(practical: string): string {
 }
 
 export default function AdminUsers() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -90,19 +90,11 @@ export default function AdminUsers() {
   };
 
   return (
-    <AppShell
-      title="User management"
-      subtitle="Admins can review accounts and adjust access"
-      navItems={getAppNavItems(true)}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-xl font-semibold text-navy-900">Users</h2>
+            <h1 className="font-display text-xl font-semibold text-navy-900">Users</h1>
             <p className="text-sm text-gray-500">
               {users.length} {users.length === 1 ? "user" : "users"} in the workspace
             </p>

@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
-import { getAppNavItems, isAdminRole, practicalRoleLabel } from "@/components/layout/navItems";
+import { practicalRoleLabel } from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -345,7 +345,6 @@ export default function Settings() {
 
   if (!user) return null;
 
-  const isAdmin = isAdminRole(user.role);
   const dirty = fullName.trim() !== user.full_name;
 
   const handleLogout = async () => {
@@ -374,16 +373,13 @@ export default function Settings() {
   };
 
   return (
-    <AppShell
-      title="Settings"
-      subtitle="Manage your account information"
-      navItems={getAppNavItems(isAdmin)}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void handleLogout()}
-    >
+    <AppShell onLogout={() => void handleLogout()}>
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div>
+          <h1 className="font-display text-2xl font-semibold text-ink-900">Settings</h1>
+          <p className="mt-1 text-sm text-gray-500">Manage your account information</p>
+        </div>
+
         <Card className="p-6">
           <h2 className="font-display text-lg font-semibold text-navy-900">Profile</h2>
           <p className="mt-1 text-sm text-gray-500">

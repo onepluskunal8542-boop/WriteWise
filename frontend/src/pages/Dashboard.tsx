@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { AppShell } from "@/components/layout/AppShell";
-import { getAppNavItems, isAdminRole, practicalRoleLabel } from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -64,7 +63,7 @@ const MOTIVATIONAL = [
 ];
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -110,7 +109,6 @@ export default function Dashboard() {
   if (!user) return null;
 
   const firstName = user.full_name.trim().split(/\s+/)[0] ?? user.full_name;
-  const isAdmin = isAdminRole(user.role);
   const today = new Date().toLocaleDateString("en-IN", {
     weekday: "long",
     day: "numeric",
@@ -120,8 +118,6 @@ export default function Dashboard() {
   const message =
     MOTIVATIONAL[new Date().getDate() % MOTIVATIONAL.length] ??
     MOTIVATIONAL[0];
-
-  const navItems = getAppNavItems(isAdmin);
 
   const statCards = summary
     ? [
@@ -153,15 +149,7 @@ export default function Dashboard() {
     : [];
 
   return (
-    <AppShell
-      title="Dashboard"
-      subtitle="Your WriteWise workspace at a glance"
-      navItems={navItems}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Welcome band */}
         <section className="relative overflow-hidden rounded-3xl bg-navy-900 p-6 text-white shadow-card sm:p-8">
@@ -174,9 +162,9 @@ export default function Dashboard() {
             className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-lavender-300/20 blur-3xl"
           />
           <p className="relative text-sm font-medium text-lavender-200">{today}</p>
-          <h2 className="relative mt-2 font-display text-2xl font-semibold sm:text-3xl">
+          <h1 className="relative mt-2 font-display text-2xl font-semibold sm:text-3xl">
             {greetingForHour(new Date().getHours())}, {firstName}
-          </h2>
+          </h1>
           <p className="relative mt-2 max-w-xl text-sm text-navy-100">{message}</p>
           <div className="relative mt-6">
             <Button variant="primary" onClick={() => navigate("/app/write")}>

@@ -4,11 +4,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  getAppNavItems,
-  isAdminRole,
-  practicalRoleLabel,
-} from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -49,7 +44,7 @@ function formatSavedTime(date: Date): string {
 }
 
 export default function DocumentEditor() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
 
@@ -317,16 +312,10 @@ export default function DocumentEditor() {
   };
 
   return (
-    <AppShell
-      title={title || "Document Editor"}
-      subtitle="Document editor"
-      navItems={getAppNavItems(isAdminRole(user.role))}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-5xl space-y-4 px-4 py-6 sm:px-6 lg:px-8">
+        <h1 className="sr-only">{title || "Document editor"}</h1>
+
         {loadError ? (
           <Card className="px-6 py-14 text-center">
             <p className="font-display text-lg font-semibold text-navy-900">{loadError}</p>

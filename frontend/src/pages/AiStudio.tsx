@@ -3,11 +3,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  getAppNavItems,
-  isAdminRole,
-  practicalRoleLabel,
-} from "@/components/layout/navItems";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -109,7 +104,7 @@ interface SelectionRange {
 }
 
 export default function AiStudio() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
   const [text, setText] = useState("");
@@ -212,7 +207,6 @@ export default function AiStudio() {
 
   if (!user) return null;
 
-  const isAdmin = isAdminRole(user.role);
   const targetText = selection ? text.slice(selection.start, selection.end) : text;
   const selectionMode = selection !== null && targetText.trim().length > 0;
   const busyNow = busy !== null;
@@ -381,22 +375,14 @@ export default function AiStudio() {
     );
 
   return (
-    <AppShell
-      title="AI Writing Studio"
-      subtitle="Improve, rewrite and analyse your writing with AI"
-      navItems={getAppNavItems(isAdmin)}
-      userName={user.full_name}
-      userRoleLabel={practicalRoleLabel(user.role)}
-      workspaceName="WriteWise Workspace"
-      onLogout={() => void logout()}
-    >
+    <AppShell>
       <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy-900">
+            <h1 className="font-display text-2xl font-semibold text-navy-900">
               WriteWise AI Studio
-            </h2>
+            </h1>
             <p className="mt-1 max-w-xl text-sm text-gray-500">
               Paste your draft, choose an AI action, then copy or replace —
               every result stays editable until you decide.
