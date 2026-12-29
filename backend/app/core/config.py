@@ -111,6 +111,33 @@ class Settings(BaseSettings):
     # --- Frontend ---
     FRONTEND_URL: str = "http://localhost:5173"
 
+    @field_validator("DATABASE_URL", mode="after")
+    @classmethod
+    def _normalize_database_url(cls, v: object) -> object:
+        """Accept Neon/provider-style postgres URLs in any common form.
+
+        Providers hand out ``postgresql://…?sslmode=require&channel_binding=require``;
+        the async app needs ``postgresql+asyncpg://…?ssl=require`` (asyncpg does
+        not understand ``sslmode``/``channel_binding``). Normalising here makes
+        deploys robust to whichever form was pasted into the host dashboard.
+        Non-Postgres URLs (e.g. sqlite in tests) pass through unchanged.
+        """
+        if not isinstance(v, str):
+            return v
+        if v.startswith(("postgres://", "postgresql://", "postgresql+asyncpg://")):
+            from urllib.parse import parse_qsl, urlencode, urlunparse, urlparse
+
+            p = urlparse(v)
+            q = [
+                ("ssl" if k == "sslmode" else k, val)
+                for k, val in parse_qsl(p.query)
+                if k != "channel_binding"
+            ]
+            return urlunparse(
+                ("postgresql+asyncpg", p.netloc, p.path, p.params, urlencode(q), p.fragment)
+            )
+        return v
+
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def _assemble_cors(cls, v: object) -> object:
