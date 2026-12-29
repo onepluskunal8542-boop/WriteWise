@@ -30,5 +30,12 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 4173,
     allowedHosts: [".e2b.app"],
+    // Same API proxy as dev, so the production preview works on a single port.
+    proxy: {
+      "/api": {
+        target: "http://localhost:8000",
+        changeOrigin: true,
+      },
+    },
   },
 });
