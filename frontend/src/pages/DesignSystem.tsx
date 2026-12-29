@@ -43,10 +43,11 @@ import {
   FileText,
 } from "@/components/ui/icons";
 import { fetchHealth, fetchDbHealth, type DbHealthStatus, type HealthStatus } from "@/lib/api";
+import { CHART_THEME } from "@/lib/chartTheme";
 
 /* ------------------------------------------------------------------ */
 const NAV_ITEMS = [
-  { label: "Overview", href: "/design-system", icon: <Palette size={18} />, badge: "Phase 1" },
+  { label: "Overview", href: "/design-system", icon: <Palette size={18} />, badge: "Showcase" },
   { label: "Landing page", href: "/", icon: <Globe size={18} /> },
   { label: "Style guide", href: "/design-system", icon: <Type size={18} /> },
   { label: "Components", href: "/design-system", icon: <Box size={18} /> },
@@ -54,14 +55,14 @@ const NAV_ITEMS = [
 ];
 
 const SWATCHES: { name: string; hex: string; bg: string; textClass: string }[] = [
-  { name: "Navy 900", hex: "#0F1B3A", bg: "bg-navy-900", textClass: "text-white" },
-  { name: "Navy 700", hex: "#26386A", bg: "bg-navy-700", textClass: "text-white" },
-  { name: "Peach 500 (primary)", hex: "#F2905B", bg: "bg-peach-500", textClass: "text-white" },
-  { name: "Peach 100", hex: "#FEEBD9", bg: "bg-peach-100", textClass: "text-navy-800" },
-  { name: "Cream", hex: "#FBF7F0", bg: "bg-cream", textClass: "text-navy-800" },
-  { name: "Lavender 100", hex: "#E7E3FC", bg: "bg-lavender-100", textClass: "text-navy-800" },
-  { name: "Blue 100", hex: "#DBE5FF", bg: "bg-blue-100", textClass: "text-navy-800" },
-  { name: "Success green", hex: "#16A34A", bg: "bg-green-600", textClass: "text-white" },
+  { name: "Paper", hex: "#F7F7F3", bg: "bg-paper", textClass: "text-ink-900" },
+  { name: "Ink", hex: "#222722", bg: "bg-ink", textClass: "text-white" },
+  { name: "Forest (primary)", hex: "#315C4C", bg: "bg-forest-500", textClass: "text-white" },
+  { name: "Dark Forest", hex: "#203E32", bg: "bg-forest-700", textClass: "text-white" },
+  { name: "Stone", hex: "#E8E9E1", bg: "bg-stone-100", textClass: "text-ink-900" },
+  { name: "Sage", hex: "#D7E4D9", bg: "bg-sage", textClass: "text-ink-900" },
+  { name: "Forest 50", hex: "#EFF4F0", bg: "bg-forest-50", textClass: "text-ink-900" },
+  { name: "Ink 400 (secondary text)", hex: "#767C72", bg: "bg-ink-400", textClass: "text-white" },
 ];
 
 /** Sample data — clearly labelled, used only to validate the chart foundation. */
@@ -130,22 +131,22 @@ export default function DesignSystem() {
     <AppShell navItems={NAV_ITEMS}>
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Intro */}
-        <Card className="border-peach-200 bg-peach-50/60">
+        <Card className="border-forest-200 bg-forest-50">
           <CardContent className="py-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-2xl">
-                <h1 className="font-display text-2xl font-bold text-navy-950">
+                <h1 className="font-display text-2xl font-bold text-ink-900">
                   WriteWise UI foundation
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  Every module in the next 11 phases is built from this system: deep-navy
-                  navigation, warm-peach primary actions, cream backgrounds, white cards,
-                  lavender/blue accents and green success states. This page is the living
-                  reference — if a component isn&apos;t here, it doesn&apos;t ship.
+                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                  Every screen is built from this system: dark-forest navigation, forest
+                  primary actions, warm Paper backgrounds, white cards, Stone hairlines
+                  and Sage accents. This page is the living reference — if a component
+                  isn&apos;t here, it doesn&apos;t ship.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Badge tone="peach">Phase 1</Badge>
+                <Badge tone="primary">Showcase</Badge>
                 <Badge tone="success" dot>Responsive</Badge>
                 <Badge tone="info">React + TypeScript + Tailwind</Badge>
               </div>
@@ -167,15 +168,15 @@ export default function DesignSystem() {
               </div>
             ))}
           </div>
-          <div className="mt-6 space-y-2 border-t border-navy-100 pt-5">
-            <p className="font-display text-3xl font-bold text-navy-950">Plus Jakarta Sans — headings &amp; navigation</p>
-            <p className="text-base text-navy-800">
-              Inter — body text, forms, tables, editor content and supporting text.
-              Premium, highly legible at small sizes, with tabular-friendly numerals
-              for analytics.
+          <div className="mt-6 space-y-2 border-t border-stone-100 pt-5">
+            <p className="font-display text-3xl font-bold text-ink-900">Fraunces — headings &amp; navigation</p>
+            <p className="text-base text-ink-800">
+              Inter — body text, forms and tables, legible at small sizes with
+              tabular-friendly numerals for analytics. Newsreader (17px / 1.65) carries
+              document content in the editor, templates and AI Studio.
             </p>
-            <p className="text-sm text-gray-500">Inter regular / secondary text · captions · hints</p>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+            <p className="text-sm text-ink-400">Inter regular / secondary text · captions · hints</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-300">
               Eyebrow labels use uppercase + tracking
             </p>
           </div>
@@ -185,7 +186,7 @@ export default function DesignSystem() {
         <SectionCard
           id="components"
           title="Buttons"
-          description="Peach = primary action. Navy/white = secondary surfaces. Danger is reserved for destructive actions."
+          description="Forest = primary action. White/Stone = secondary surfaces. Danger is reserved for destructive actions."
         >
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary">Primary</Button>
@@ -230,9 +231,9 @@ export default function DesignSystem() {
               <option value="support">Customer Support</option>
               <option value="engineering">Engineering</option>
             </Select>
-            <div className="rounded-xl bg-cream-100 p-4 text-sm text-navy-800">
+            <div className="rounded-xl bg-paper-100 p-4 text-sm text-ink-800">
               <p className="font-semibold">Live value check</p>
-              <p className="mt-1 text-gray-500">Name field currently reads: “{name || "—"}”</p>
+              <p className="mt-1 text-ink-400">Name field currently reads: “{name || "—"}”</p>
             </div>
             <div className="md:col-span-2">
               <Textarea
@@ -240,7 +241,7 @@ export default function DesignSystem() {
                 rows={4}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                hint={`${draft.length} characters — clarity & tone scoring arrives in Phase 5.`}
+                hint={`${draft.length} characters — run writing checks in the AI Studio.`}
               />
             </div>
           </div>
@@ -250,24 +251,24 @@ export default function DesignSystem() {
         <SectionCard
           id="feedback"
           title="Badges, avatars, progress & loading"
-          description="Status language is consistent everywhere: green = success, amber = warning, blue = information, lavender = AI/insights."
+          description="Status language is consistent everywhere: forest = success and primary, amber = warning, red = error, sage = AI insights."
         >
           <div className="flex flex-wrap items-center gap-2">
             <Badge>Neutral</Badge>
-            <Badge tone="peach">Trial</Badge>
+            <Badge tone="primary">Free (preview)</Badge>
             <Badge tone="success" dot>Active</Badge>
             <Badge tone="warning" dot>Pending approval</Badge>
             <Badge tone="info">Org-wide</Badge>
-            <Badge tone="lavender">AI suggestion</Badge>
+            <Badge tone="sage">AI suggestion</Badge>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Avatar name="Priya Sharma" size="sm" />
             <Avatar name="Priya Sharma" size="md" />
             <Avatar name="Priya Sharma" size="lg" />
-            <span className="text-sm text-gray-500">Initials avatars with deterministic brand colours</span>
+            <span className="text-sm text-ink-400">Initials avatars with deterministic brand colours</span>
           </div>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <ProgressBar value={68} label="AI quota used (Growth plan)" />
+            <ProgressBar value={68} label="Weekly writing goal" />
             <ProgressBar value={92} label="Onboarding progress" />
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -281,7 +282,7 @@ export default function DesignSystem() {
         <SectionCard
           id="analytics"
           title="Stat cards & charts (Recharts)"
-          description="Sample data below exists only to validate the chart foundation — real analytics land in Phase 11."
+          description="Sample data below exists only to validate the chart foundation — real analytics live on the Analytics page."
         >
           <div className="grid gap-4 sm:grid-cols-3">
             <StatCard label="Average clarity score" value="84.2" delta="+6.1 pts" trend="up" hint="vs last week" icon={<BarChart3 size={18} />} />
@@ -291,15 +292,15 @@ export default function DesignSystem() {
           <div className="mt-6 h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={SAMPLE_SCORES} margin={{ top: 8, right: 16, bottom: 0, left: -12 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7E3FC" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 12, fill: "#6780C2" }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: "#6780C2" }} axisLine={false} tickLine={false} />
-                <Tooltip />
-                <Area type="monotone" dataKey="score" name="Clarity score" stroke="#F2905B" fill="#FBC09A" fillOpacity={0.45} strokeWidth={2.5} />
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART_THEME.colors.grid} vertical={false} />
+                <XAxis dataKey="day" tick={CHART_THEME.axisTick} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={CHART_THEME.axisTick} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={CHART_THEME.tooltipStyle} />
+                <Area type="monotone" dataKey="score" name="Clarity score" stroke={CHART_THEME.colors.forest} fill={CHART_THEME.colors.sage} fillOpacity={0.45} strokeWidth={2.5} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-xs text-gray-400">Sample data for design validation only.</p>
+          <p className="mt-2 text-xs text-ink-300">Sample data for design validation only.</p>
         </SectionCard>
 
         {/* Tabs */}
@@ -314,7 +315,7 @@ export default function DesignSystem() {
                 id: "overview",
                 label: "Overview",
                 content: (
-                  <p className="text-sm leading-relaxed text-gray-600">
+                  <p className="text-sm leading-relaxed text-ink-500">
                     The overview tab summarises key numbers for the current role. Managers see
                     their departments; employees see only their own workspace.
                   </p>
@@ -324,9 +325,10 @@ export default function DesignSystem() {
                 id: "usage",
                 label: "Usage",
                 content: (
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    Usage surfaces AI quota consumption against the organisation&apos;s plan —
-                    enforced server-side in Phase 10, displayed here in Phase 1.
+                  <p className="text-sm leading-relaxed text-ink-500">
+                    Usage surfaces writing activity computed from saved documents on the
+                    server — drafts stay private to each member; organisation-wide
+                    rollups are Admin-only.
                   </p>
                 ),
               },
@@ -334,10 +336,10 @@ export default function DesignSystem() {
                 id: "accessibility",
                 label: "Accessibility",
                 content: (
-                  <ul className="space-y-2 text-sm text-gray-600">
+                  <ul className="space-y-2 text-sm text-ink-500">
                     {["Visible focus rings on every interactive element", "Colour is never the only feedback signal (labels + icons accompany tones)", "Target sizes meet WCAG touch guidance; layouts reflow at 360px"].map((t) => (
                       <li key={t} className="flex gap-2">
-                        <Check size={16} className="mt-0.5 shrink-0 text-green-600" /> {t}
+                        <Check size={16} className="mt-0.5 shrink-0 text-forest-600" /> {t}
                       </li>
                     ))}
                   </ul>
@@ -356,9 +358,9 @@ export default function DesignSystem() {
           {apiError ? (
             <div className="flex flex-wrap items-center gap-3">
               <Badge tone="warning" dot>Backend unreachable</Badge>
-              <p className="text-sm text-gray-500">
-                {apiError}. Start it with <code className="rounded bg-navy-50 px-1.5 py-0.5 text-navy-800">uvicorn app.main:app --port 8000</code> in{" "}
-                <code className="rounded bg-navy-50 px-1.5 py-0.5 text-navy-800">backend/</code>.
+              <p className="text-sm text-ink-400">
+                {apiError}. Start it with <code className="rounded bg-paper-100 px-1.5 py-0.5 text-ink-800">uvicorn app.main:app --port 8000</code> in{" "}
+                <code className="rounded bg-paper-100 px-1.5 py-0.5 text-ink-800">backend/</code>.
               </p>
             </div>
           ) : apiStatus ? (
@@ -370,7 +372,7 @@ export default function DesignSystem() {
                   {dbStatus.database ? ` — ${dbStatus.database}` : ""}
                 </Badge>
               )}
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-ink-400">
                 {apiStatus.service} v{apiStatus.version}
                 {dbStatus?.detail ? ` · ${dbStatus.detail}` : ""}
               </span>
@@ -379,14 +381,14 @@ export default function DesignSystem() {
             <div className="flex items-center gap-3">
               <Skeleton className="h-6 w-32" />
               <Skeleton className="h-6 w-40" />
-              <span className="text-sm text-gray-400">Checking backend…</span>
+              <span className="text-sm text-ink-300">Checking backend…</span>
             </div>
           )}
           <CardFooter className="-mx-6 -mb-5 mt-6 flex flex-wrap gap-2 px-6">
             <Badge tone="neutral">GET /</Badge>
             <Badge tone="neutral">GET /api/v1/health</Badge>
             <Badge tone="neutral">GET /api/v1/health/db</Badge>
-            <span className="text-xs text-gray-400">Interactive OpenAPI docs at the backend /docs route.</span>
+            <span className="text-xs text-ink-300">Interactive OpenAPI docs at the backend /docs route.</span>
           </CardFooter>
         </SectionCard>
 
@@ -398,19 +400,19 @@ export default function DesignSystem() {
         >
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { icon: <Globe size={18} />, title: "Desktop (≥1024px)", text: "Persistent navy sidebar, wide content column, multi-column card grids." },
+              { icon: <Globe size={18} />, title: "Desktop (≥1024px)", text: "Persistent dark-forest sidebar, wide content column, multi-column card grids." },
               { icon: <Layers size={18} />, title: "Tablet (640–1023px)", text: "Sidebar becomes an overlay drawer; grids collapse to two columns; search hides." },
               { icon: <PenLine size={18} />, title: "Mobile (<640px)", text: "Single-column stacking, full-width tap targets (min 44px), drawer navigation." },
             ].map((c) => (
-              <div key={c.title} className="rounded-2xl border border-navy-100 bg-cream-50 p-4">
-                <p className="flex items-center gap-2 font-semibold text-navy-900">
-                  <span className="text-peach-500">{c.icon}</span> {c.title}
+              <div key={c.title} className="rounded-2xl border border-stone-100 bg-paper-100 p-4">
+                <p className="flex items-center gap-2 font-semibold text-ink-900">
+                  <span className="text-forest-600">{c.icon}</span> {c.title}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">{c.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-400">{c.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-gray-500">
+          <p className="mt-5 text-sm text-ink-400">
             Try resizing this window or opening it on a phone — the sidebar above collapses
             into a drawer with the menu button in the top bar.
           </p>
@@ -423,7 +425,7 @@ export default function DesignSystem() {
         title="Modal demo"
         description="Backdrop click or Escape closes this dialog."
       >
-        <p className="text-sm leading-relaxed text-gray-600">
+        <p className="text-sm leading-relaxed text-ink-500">
           This is the shared modal used for confirmations, template previews and quick
           actions across WriteWise. Press Escape or click outside to dismiss.
         </p>

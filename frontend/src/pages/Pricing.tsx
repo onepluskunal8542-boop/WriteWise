@@ -125,7 +125,7 @@ export default function Pricing() {
 
       <main className="container-page">
         <section className="mx-auto max-w-3xl pb-10 pt-14 text-center sm:pt-20">
-          <Badge tone="lavender">
+          <Badge tone="sage">
             <Sparkles size={14} /> Free during preview
           </Badge>
           <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-ink-900 sm:text-5xl">

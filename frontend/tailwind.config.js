@@ -53,63 +53,6 @@ export default {
           400: "#A3A58F",
         },
 
-        /* ---------------------------------------------------------------
-         * LEGACY palette (navy/peach/cream/lavender/blue) — deprecated by
-         * the redesign. Retained temporarily so screens not yet migrated
-         * keep rendering; each screen stage replaces its classes, and
-         * these tokens are removed at the final consistency stage (Stage 8).
-         * --------------------------------------------------------------- */
-        navy: {
-          50: "#eef1f8",
-          100: "#d9e0f0",
-          200: "#b3c0e1",
-          300: "#8d9fd2",
-          400: "#6780c2",
-          500: "#465fa8",
-          600: "#344a8c",
-          700: "#26386a",
-          800: "#1a2950",
-          900: "#0f1b3a",
-          950: "#0a1228",
-        },
-        peach: {
-          50: "#fff6ef",
-          100: "#feebd9",
-          200: "#fdd8be",
-          300: "#fbc09a",
-          400: "#f6a877",
-          500: "#f2905b",
-          600: "#e2773f",
-          700: "#c25a2c",
-          800: "#9c451f",
-          900: "#7a3518",
-        },
-        cream: {
-          DEFAULT: "#fbf7f0",
-          50: "#fdfbf7",
-          100: "#f7f3ec",
-          200: "#efe9dd",
-        },
-        lavender: {
-          50: "#f3f1fe",
-          100: "#e7e3fc",
-          200: "#d3ccf9",
-          300: "#b9b0f2",
-          400: "#9d92ea",
-          500: "#7f72df",
-        },
-        blue: {
-          50: "#eef3ff",
-          100: "#dbe5ff",
-          200: "#b9caff",
-          300: "#8fa9ff",
-          400: "#6e8bff",
-          500: "#4c6ef5",
-          600: "#3b56d6",
-          700: "#2f45b3",
-          800: "#25368a",
-          900: "#1b2867",
-        },
       },
       fontFamily: {
         // UI/body: Inter (unchanged — legibility at small sizes).

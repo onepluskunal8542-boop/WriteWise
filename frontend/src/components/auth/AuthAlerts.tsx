@@ -6,7 +6,7 @@ type Tone = "error" | "warning" | "success";
 const toneClasses: Record<Tone, string> = {
   error: "border-red-200 bg-red-50 text-red-700",
   warning: "border-amber-200 bg-amber-50 text-amber-800",
-  success: "border-green-200 bg-green-50 text-green-700",
+  success: "border-forest-200 bg-forest-50 text-forest-800",
 };
 
 /** Consistent inline alert banner for auth forms (error / warning / success). */

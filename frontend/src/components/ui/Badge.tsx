@@ -1,15 +1,15 @@
 import React from "react";
 import { cn } from "@/lib/cn";
 
-type Tone = "neutral" | "peach" | "success" | "warning" | "info" | "lavender";
+type Tone = "neutral" | "primary" | "success" | "warning" | "info" | "sage";
 
 const toneClasses: Record<Tone, string> = {
   neutral: "bg-paper-100 text-ink-600 border-stone-200",
-  peach: "bg-forest-500 text-white border-forest-500",
+  primary: "bg-forest-500 text-white border-forest-500",
   success: "bg-sage text-forest-800 border-forest-200",
   warning: "bg-amber-50 text-amber-800 border-amber-200",
   info: "bg-forest-50 text-forest-700 border-forest-100",
-  lavender: "bg-sage-light text-forest-700 border-sage-dark/60",
+  sage: "bg-sage-light text-forest-700 border-sage-dark/60",
 };
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {

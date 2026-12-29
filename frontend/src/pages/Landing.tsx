@@ -217,7 +217,7 @@ export default function Landing() {
       {/* Hero */}
       <section className="container-page grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div className="animate-fade-in">
-          <Badge tone="lavender" dot>AI-powered organisational writing</Badge>
+          <Badge tone="sage" dot>AI-powered organisational writing</Badge>
           <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.05] text-ink-900 sm:text-6xl">
             Write better.
             <br />

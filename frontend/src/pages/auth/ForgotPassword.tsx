@@ -58,7 +58,7 @@ export default function ForgotPassword() {
         }
       >
         <div className="rounded-2xl bg-paper-100 p-5 text-center">
-          <CheckCircle size={36} className="mx-auto text-green-600" />
+          <CheckCircle size={36} className="mx-auto text-forest-600" />
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
             The link expires in 60 minutes and can be used once. If you don&apos;t
             see the email, check your spam folder.

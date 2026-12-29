@@ -63,7 +63,7 @@ export default function ResetPassword() {
         subtitle="Your password has been changed successfully. All previous sessions were signed out."
       >
         <div className="rounded-2xl bg-paper-100 p-5 text-center">
-          <CheckCircle size={36} className="mx-auto text-green-600" />
+          <CheckCircle size={36} className="mx-auto text-forest-600" />
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
             You can now sign in with your new password.
           </p>
@@ -135,7 +135,7 @@ export default function ResetPassword() {
         <Button type="submit" size="lg" fullWidth loading={submitting} disabled={submitting}>
           Reset password
         </Button>
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-ink-400">
           Link expired or already used?{" "}
           <Link to="/forgot-password" className="font-semibold text-forest-600 hover:text-forest-700">
             Request a new link
