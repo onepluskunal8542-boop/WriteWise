@@ -9,11 +9,11 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const palette = [
-  "bg-navy-600 text-white",
-  "bg-peach-500 text-white",
-  "bg-lavender-400 text-white",
-  "bg-blue-500 text-white",
-  "bg-emerald-500 text-white",
+  "bg-forest-600 text-white",
+  "bg-forest-400 text-white",
+  "bg-forest-800 text-white",
+  "bg-sage-dark text-forest-900",
+  "bg-stone-300 text-ink-700",
 ];
 
 function initials(name: string): string {

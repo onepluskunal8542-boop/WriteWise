@@ -27,26 +27,26 @@ export function Modal({ open, onClose, title, description, children, className }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title ?? "Dialog"}
       onClick={onClose}
     >
       <Card
-        className={cn("max-h-[90vh] w-full max-w-lg overflow-y-auto shadow-card-hover", className)}
+        className={cn("max-h-[90vh] w-full max-w-lg overflow-y-auto shadow-lift", className)}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between px-6 pt-5">
           <div>
-            {title && <h2 className="font-display text-lg font-semibold text-navy-900">{title}</h2>}
-            {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+            {title && <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>}
+            {description && <p className="mt-1 text-sm text-ink-500">{description}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-gray-500 transition hover:bg-navy-50 hover:text-navy-800"
+            className="rounded-md p-1.5 text-ink-500 transition hover:bg-paper-100 hover:text-ink"
           >
             <X size={18} />
           </button>

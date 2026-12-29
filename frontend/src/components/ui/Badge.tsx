@@ -4,12 +4,12 @@ import { cn } from "@/lib/cn";
 type Tone = "neutral" | "peach" | "success" | "warning" | "info" | "lavender";
 
 const toneClasses: Record<Tone, string> = {
-  neutral: "bg-navy-50 text-navy-700 border-navy-100",
-  peach: "bg-peach-50 text-peach-700 border-peach-200",
-  success: "bg-green-50 text-green-700 border-green-200",
-  warning: "bg-amber-50 text-amber-700 border-amber-200",
-  info: "bg-blue-50 text-blue-700 border-blue-200",
-  lavender: "bg-lavender-50 text-lavender-500 border-lavender-200",
+  neutral: "bg-paper-100 text-ink-600 border-stone-200",
+  peach: "bg-forest-500 text-white border-forest-500",
+  success: "bg-sage text-forest-800 border-forest-200",
+  warning: "bg-amber-50 text-amber-800 border-amber-200",
+  info: "bg-forest-50 text-forest-700 border-forest-100",
+  lavender: "bg-sage-light text-forest-700 border-sage-dark/60",
 };
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {

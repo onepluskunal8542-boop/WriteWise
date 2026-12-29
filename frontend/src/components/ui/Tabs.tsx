@@ -25,7 +25,7 @@ export function Tabs({ items, defaultTabId, className }: TabsProps) {
       <div
         role="tablist"
         aria-label="Tabs"
-        className="flex gap-1 overflow-x-auto border-b border-navy-100"
+        className="flex gap-1 overflow-x-auto border-b border-stone-200"
       >
         {items.map((item) => (
           <button
@@ -36,8 +36,8 @@ export function Tabs({ items, defaultTabId, className }: TabsProps) {
             className={cn(
               "whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
               item.id === active?.id
-                ? "border-peach-500 text-navy-900"
-                : "border-transparent text-gray-500 hover:text-navy-700",
+                ? "border-forest-500 text-ink"
+                : "border-transparent text-ink-500 hover:text-ink",
             )}
           >
             {item.label}

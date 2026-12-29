@@ -15,19 +15,20 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-peach-500 text-white hover:bg-peach-600 active:bg-peach-700 focus-visible:ring-peach-400 shadow-sm",
+    "bg-forest-500 text-white hover:bg-forest-600 active:bg-forest-700 focus-visible:ring-forest-400",
   secondary:
-    "bg-white text-navy-800 border border-navy-100 hover:bg-cream-100 focus-visible:ring-navy-200",
+    "bg-white text-ink border border-stone-200 hover:bg-paper-100 focus-visible:ring-stone-300",
   outline:
-    "bg-transparent text-navy-700 border border-navy-300 hover:bg-navy-50 focus-visible:ring-navy-200",
-  ghost: "bg-transparent text-navy-700 hover:bg-navy-50 focus-visible:ring-navy-200",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-400 shadow-sm",
+    "bg-transparent text-ink border border-stone-300 hover:bg-paper-100 focus-visible:ring-stone-300",
+  ghost:
+    "bg-transparent text-ink hover:bg-paper-100 focus-visible:ring-stone-300",
+  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-400",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 px-3 text-sm rounded-lg gap-1.5",
-  md: "h-10 px-4 text-sm rounded-xl gap-2",
-  lg: "h-12 px-6 text-base rounded-xl gap-2",
+  sm: "h-9 px-3 text-sm rounded-md gap-1.5",
+  md: "h-10 px-4 text-sm rounded-lg gap-2",
+  lg: "h-12 px-6 text-base rounded-lg gap-2",
 };
 
 function Spinner() {
@@ -52,7 +53,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       ref={ref}
       className={cn(
         "inline-flex select-none items-center justify-center font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
         "disabled:cursor-not-allowed disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],

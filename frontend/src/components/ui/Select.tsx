@@ -16,7 +16,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function 
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={fieldId} className="mb-1.5 block text-sm font-medium text-navy-800">
+        <label htmlFor={fieldId} className="mb-1.5 block text-sm font-medium text-ink-600">
           {label}
         </label>
       )}
@@ -25,9 +25,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function 
           id={fieldId}
           ref={ref}
           className={cn(
-            "h-11 w-full appearance-none rounded-xl border bg-white px-3.5 pr-10 text-sm text-navy-900",
-            "transition focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/50",
-            error ? "border-red-400" : "border-navy-200",
+            "h-11 w-full appearance-none rounded-lg border bg-white px-3.5 pr-10 text-sm text-ink",
+            "transition focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-500/15",
+            error ? "border-red-400" : "border-stone-200",
             className,
           )}
           aria-invalid={!!error}
@@ -35,14 +35,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function 
         >
           {children}
         </select>
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-gray-400">
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-ink-400">
           <ChevronRight size={16} />
         </span>
       </div>
       {error ? (
         <p className="mt-1.5 text-sm text-red-600">{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-sm text-gray-500">{hint}</p>
+        <p className="mt-1.5 text-sm text-ink-500">{hint}</p>
       ) : null}
     </div>
   );

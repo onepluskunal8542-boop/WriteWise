@@ -17,18 +17,18 @@ export interface StatCardProps {
 
 export function StatCard({ label, value, delta, trend = "flat", icon, hint, className }: StatCardProps) {
   const trendColor =
-    trend === "up" ? "text-green-600" : trend === "down" ? "text-red-500" : "text-gray-500";
+    trend === "up" ? "text-forest-700" : trend === "down" ? "text-red-600" : "text-ink-400";
   return (
     <Card className={cn("p-5", className)}>
       <div className="flex items-start justify-between">
-        <p className="text-sm font-medium text-gray-500">{label}</p>
+        <p className="text-sm font-medium text-ink-500">{label}</p>
         {icon && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-50 text-navy-500">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-50 text-forest-700">
             {icon}
           </span>
         )}
       </div>
-      <p className="mt-3 font-display text-2xl font-bold text-navy-900">{value}</p>
+      <p className="mt-3 font-display text-2xl font-bold text-ink">{value}</p>
       <div className="mt-1 flex items-center gap-2">
         {delta && (
           <span className={cn("inline-flex items-center gap-1 text-xs font-semibold", trendColor)}>
@@ -36,7 +36,7 @@ export function StatCard({ label, value, delta, trend = "flat", icon, hint, clas
             {delta}
           </span>
         )}
-        {hint && <span className="text-xs text-gray-400">{hint}</span>}
+        {hint && <span className="text-xs text-ink-400">{hint}</span>}
       </div>
     </Card>
   );

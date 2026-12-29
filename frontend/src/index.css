@@ -18,10 +18,14 @@ body,
 }
 
 body {
-  @apply bg-cream text-navy-900 font-sans antialiased;
+  @apply bg-paper text-ink font-sans antialiased;
 }
 
-/* Subtle, on-brand scrollbar */
+::selection {
+  background: #d7e4d9; /* Sage */
+}
+
+/* Subtle, on-palette scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -30,13 +34,13 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d9e0f0;
+  background: #d8dacd;
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b3c0e1;
+  background: #bec0af;
   background-clip: content-box;
 }
 
@@ -47,7 +51,18 @@ body {
   .text-balance {
     text-wrap: balance;
   }
-  .gradient-peach {
-    background-image: linear-gradient(135deg, #f6a877 0%, #f2905b 55%, #e2773f 100%);
+}
+
+/* Respect reduced-motion preferences: near-instant, non-smooth motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

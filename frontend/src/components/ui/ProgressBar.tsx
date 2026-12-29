@@ -14,13 +14,13 @@ export function ProgressBar({ value, label, className, barClassName }: ProgressB
   return (
     <div className={className}>
       {label && (
-        <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-gray-500">
+        <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-ink-500">
           <span>{label}</span>
-          <span className="text-navy-800">{pct}%</span>
+          <span className="text-ink">{pct}%</span>
         </div>
       )}
       <div
-        className="h-2 w-full overflow-hidden rounded-full bg-navy-100"
+        className="h-2 w-full overflow-hidden rounded-full bg-stone-200"
         role="progressbar"
         aria-valuenow={pct}
         aria-valuemin={0}
@@ -28,7 +28,7 @@ export function ProgressBar({ value, label, className, barClassName }: ProgressB
         aria-label={label ?? "Progress"}
       >
         <div
-          className={cn("h-full rounded-full gradient-peach transition-all", barClassName)}
+          className={cn("h-full rounded-full bg-forest-500 transition-all", barClassName)}
           style={{ width: `${pct}%` }}
         />
       </div>

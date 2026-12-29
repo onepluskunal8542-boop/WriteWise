@@ -16,13 +16,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-navy-800">
+        <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-ink-600">
           {label}
         </label>
       )}
       <div className="relative">
         {leftIcon && (
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-400">
             {leftIcon}
           </span>
         )}
@@ -30,10 +30,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           id={inputId}
           ref={ref}
           className={cn(
-            "h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-navy-900 placeholder:text-gray-400",
-            "transition focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/50",
+            "h-11 w-full rounded-lg border bg-white px-3.5 text-sm text-ink placeholder:text-ink-400",
+            "transition focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-500/15",
             leftIcon && "pl-10",
-            error ? "border-red-400" : "border-navy-200",
+            error ? "border-red-400" : "border-stone-200",
             className,
           )}
           aria-invalid={!!error}
@@ -43,7 +43,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
       {error ? (
         <p className="mt-1.5 text-sm text-red-600">{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-sm text-gray-500">{hint}</p>
+        <p className="mt-1.5 text-sm text-ink-500">{hint}</p>
       ) : null}
     </div>
   );
